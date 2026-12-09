@@ -59,3 +59,35 @@ def write_glb(path, attributes: dict[str, np.ndarray], indices: np.ndarray, norm
         f.write(struct.pack("<II", len(js), 0x4E4F534A)); f.write(js)
         f.write(struct.pack("<II", len(binary), 0x004E4942)); f.write(binary)
     return total
+
+
+_DTYPE = {v: k for k, v in _COMPONENT.items()}
+_WIDTH = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
+
+
+def read_glb(path) -> tuple[dict[str, np.ndarray], np.ndarray, tuple[str, ...], dict | None]:
+    """The reverse of write_glb (one mesh, one primitive): attributes, indices, the normalized attribute names and
+    the mesh's extras."""
+    data = open(path, "rb").read()
+    jlen, = struct.unpack_from("<I", data, 12)
+    gltf = json.loads(data[20:20 + jlen])
+    off = 20 + jlen
+    blen, = struct.unpack_from("<I", data, off)
+    binary = data[off + 8:off + 8 + blen]
+
+    def accessor(i):
+        a = gltf["accessors"][i]
+        v = gltf["bufferViews"][a["bufferView"]]
+        k = _WIDTH[a["type"]]
+        arr = np.frombuffer(binary, _DTYPE[a["componentType"]], a["count"] * k, v.get("byteOffset", 0) + a.get("byteOffset", 0))
+        return (arr.reshape(a["count"], k) if k > 1 else arr).copy(), a.get("normalized", False)
+
+    mesh = gltf["meshes"][0]
+    prim = mesh["primitives"][0]
+    attrs, normalized = {}, []
+    for name, i in prim["attributes"].items():
+        attrs[name], norm = accessor(i)
+        if norm:
+            normalized.append(name)
+    indices, _ = accessor(prim["indices"])
+    return attrs, indices, tuple(normalized), mesh.get("extras")

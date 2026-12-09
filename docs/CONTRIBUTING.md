@@ -146,7 +146,12 @@ model's origin, where the model has the real ones:
 
 ### Replacing part of a block
 
-`replaces` hides whole generated buildings by id, but the open data often has a whole block as one building.
+`replaces` hides whole generated buildings by id. The world build leaves them out; until the next world release,
+publishing the models (`build_models.py`, run on every merge) cuts them out of the published chunks, so a new model
+does not stand inside its old block. That needs the model's `collide` shapes: the block is found as the generated
+outline lying inside the model's walls and floors (`pipeline/build_replaced.py`).
+
+The open data often has a whole block as one building.
 With `"carve": true` the model's `box` and `poly` outlines are cut out of the generated footprints at the next
 world build: the rest of the block stays, and nothing is drawn twice. No ids are needed. As with every change to
 the generated world, it shows online after the next world release; until then the block is still drawn around

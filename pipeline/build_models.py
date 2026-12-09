@@ -1,7 +1,9 @@
 """Step 9: publish community models (assets/models/<slug>/) to the client.
 
 Copies every valid model.glb to client/public/world/models/<slug>.glb and writes
-models.json with its placement. Invalid models are skipped with the reason.
+models.json with its placement. Invalid models are skipped with the reason. The generated buildings a
+model replaces are then cut out of the published chunks (build_replaced.py), so a new model does not stand inside
+its old block until the next world build.
 
 The ground height under a model comes from the 1 m DTM when the full data is here (data/work/dtm.tif),
 otherwise from the published terrain tiles (client/public/world/terrain): so this step also runs over a
@@ -97,6 +99,8 @@ def main():
                 placed[-1][k] = m[k]
     write_json(OUT / "models.json", placed)
     print(f"{len(placed)} models")
+    import build_replaced   # the generated buildings the placed models replace, until the next world build
+    print(build_replaced.main([m for m in load_models() if m["slug"] in {p["slug"] for p in placed}]))
     import build_roads   # road surfaces and crossings: published with the models, no world rebuild needed
     build_roads.main()
     import build_cars    # the cars to steal and drive, and where they are parked
