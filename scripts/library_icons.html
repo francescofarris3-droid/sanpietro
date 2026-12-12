@@ -1,0 +1,28 @@
+<!doctype html><html><body style="margin:0;background:transparent"><canvas id="c" width="128" height="128"></canvas>
+<script type="importmap">{"imports":{"three":"/client/node_modules/three/build/three.module.js","three/addons/":"/client/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+// Thumbnails of the library assets for the editor's catalogue (scripts/library_icons.mjs): a three-quarter view
+// from the front (+z, where most assets face) and a little above, the whole asset in the frame.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setClearColor(0x000000, 0); r.toneMapping = THREE.ACESFilmicToneMapping;
+const s = new THREE.Scene();
+s.add(new THREE.HemisphereLight(0xeef3fa, 0x8a8070, 1.6));
+const sun = new THREE.DirectionalLight(0xfff2dd, 2.4); sun.position.set(-3, 6, 5); s.add(sun);
+const cam = new THREE.PerspectiveCamera(30, 1, 0.05, 500);
+const loader = new GLTFLoader();
+window.renderIcon = async (url) => {
+  const gl = await loader.loadAsync(url);
+  s.add(gl.scene);
+  const box = new THREE.Box3().setFromObject(gl.scene), c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
+  const rad = Math.max(size.x, size.y, size.z) * 0.62 + 0.05;
+  const d = rad / Math.sin(THREE.MathUtils.degToRad(15));
+  cam.position.copy(c).add(new THREE.Vector3(0.55, 0.38, 1).normalize().multiplyScalar(d));
+  cam.lookAt(c);
+  r.render(s, cam);
+  s.remove(gl.scene);
+  return r.domElement.toDataURL('image/png');
+};
+window.ready = true;
+</script></body></html>

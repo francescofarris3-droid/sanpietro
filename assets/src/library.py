@@ -169,242 +169,6 @@ def _sign_keep_right(n=256):
     return im
 
 
-def _arrow(d, pts, width, color):
-    """Freccia a linea spessa lungo pts, punta orientata sull'ultimo tratto."""
-    d.line(pts, fill=color, width=width, joint="curve")
-    (x0, y0), (x1, y1) = pts[-2], pts[-1]
-    ang = math.atan2(y1 - y0, x1 - x0)
-    L, W = width * 2.2, width * 1.1
-    tip = (x1 + L * 0.45 * math.cos(ang), y1 + L * 0.45 * math.sin(ang))
-    base = (x1 - L * 0.45 * math.cos(ang), y1 - L * 0.45 * math.sin(ang))
-    px, py = -math.sin(ang), math.cos(ang)
-    d.polygon([tip, (base[0] + W * px, base[1] + W * py), (base[0] - W * px, base[1] - W * py)], fill=color)
-
-
-def _centred_text(d, n, txt, f, fill, y=None):
-    w = d.textlength(txt, font=f)
-    d.text(((n - w) / 2, (n / 2 - f.size / 2) if y is None else y), txt, font=f, fill=fill)
-
-
-def _blue_disc(n=256):
-    """Disco blu con bordo bianco (segnali di obbligo)."""
-    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.ellipse([1, 1, n - 2, n - 2], fill=(240, 240, 236, 255))
-    d.ellipse([10, 10, n - 11, n - 11], fill=(24, 74, 160, 255))
-    return im, d
-
-
-def _white_disc_red_ring(n=256):
-    """Disco bianco con anello rosso (divieti / limiti)."""
-    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.ellipse([1, 1, n - 2, n - 2], fill=(200, 28, 28, 255))
-    d.ellipse([24, 24, n - 25, n - 25], fill=(245, 245, 242, 255))
-    return im, d
-
-
-def _blue_square(n=256):
-    """Quadrato blu con bordo bianco (segnali di indicazione)."""
-    im = Image.new("RGBA", (n, n), (24, 74, 160, 255))
-    d = ImageDraw.Draw(im)
-    d.rectangle([5, 5, n - 6, n - 6], outline=(245, 245, 242, 255), width=4)
-    return im, d
-
-
-def _sign_stop(n=256):
-    """STOP (Fig. II 37): ottagono rosso, scritta bianca."""
-    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    c, r = n / 2, n * 0.47
-    pts = [(c + r * math.cos(math.pi / 8 + k * math.pi / 4), c + r * math.sin(math.pi / 8 + k * math.pi / 4)) for k in range(8)]
-    d.polygon(pts, fill=(200, 28, 28, 255))
-    pts2 = [(c + r * 0.88 * math.cos(math.pi / 8 + k * math.pi / 4), c + r * 0.88 * math.sin(math.pi / 8 + k * math.pi / 4)) for k in range(8)]
-    d.polygon(pts2, outline=(245, 245, 242, 255), width=3)
-    _centred_text(d, n, "STOP", _font("LiberationSans-Bold.ttf", int(n * 0.22)), (245, 245, 242, 255))
-    return im
-
-
-def _sign_give_way(n=256):
-    """Dare precedenza (Fig. II 36): triangolo rovesciato, bordo rosso, centro bianco."""
-    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.polygon([(n * 0.06, n * 0.08), (n * 0.94, n * 0.08), (n * 0.5, n * 0.92)], fill=(200, 28, 28, 255))
-    d.polygon([(n * 0.16, n * 0.16), (n * 0.84, n * 0.16), (n * 0.5, n * 0.84)], fill=(245, 245, 242, 255))
-    return im
-
-
-def _sign_no_entry(n=256):
-    """Divieto di accesso (Fig. II 47): disco rosso, barra bianca."""
-    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.ellipse([2, 2, n - 3, n - 3], fill=(200, 28, 28, 255))
-    d.rectangle([n * 0.18, n * 0.44, n * 0.82, n * 0.56], fill=(245, 245, 242, 255))
-    return im
-
-
-def _sign_no_transit(n=256):
-    """Divieto di transito (Fig. II 46): disco bianco, anello rosso."""
-    return _white_disc_red_ring(n)[0]
-
-
-def _sign_no_parking(n=256):
-    """Divieto di sosta (Fig. II 74): disco blu, anello rosso, una barra rossa."""
-    im, d = _blue_disc(n)
-    d.ellipse([1, 1, n - 2, n - 2], outline=(200, 28, 28, 255), width=int(n * 0.09))
-    d.line([(n * 0.2, n * 0.2), (n * 0.8, n * 0.8)], fill=(200, 28, 28, 255), width=int(n * 0.09))
-    return im
-
-
-def _sign_no_stopping(n=256):
-    """Divieto di fermata (Fig. II 75): disco blu, anello rosso, croce rossa."""
-    im, d = _blue_disc(n)
-    d.ellipse([1, 1, n - 2, n - 2], outline=(200, 28, 28, 255), width=int(n * 0.09))
-    d.line([(n * 0.2, n * 0.2), (n * 0.8, n * 0.8)], fill=(200, 28, 28, 255), width=int(n * 0.09))
-    d.line([(n * 0.8, n * 0.2), (n * 0.2, n * 0.8)], fill=(200, 28, 28, 255), width=int(n * 0.09))
-    return im
-
-
-def _sign_speed(txt, n=256):
-    """Limite massimo di velocità (Fig. II 50): numero nero su disco bianco con anello rosso."""
-    im, d = _white_disc_red_ring(n)
-    _centred_text(d, n, txt, _font("LiberationSans-Bold.ttf", int(n * 0.34)), (20, 20, 20, 255))
-    return im
-
-
-def _sign_speed_30(n=256):
-    return _sign_speed("30", n)
-
-
-def _sign_speed_50(n=256):
-    return _sign_speed("50", n)
-
-
-def _sign_keep_left(n=256):
-    """Passaggio obbligatorio a sinistra (speculare di sign_keep_right, Fig. II 82/a)."""
-    im, d = _blue_disc(n)
-    c = n / 2
-    _arrow(d, [(c + n * 0.16, c - n * 0.2), (c - n * 0.16, c + n * 0.16)], int(n * 0.075), (245, 245, 242, 255))
-    return im
-
-
-def _sign_ahead_only(n=256):
-    """Passaggio obbligatorio dritto (Fig. II 81): freccia bianca verso l'alto."""
-    im, d = _blue_disc(n)
-    c = n / 2
-    _arrow(d, [(c, c + n * 0.28), (c, c - n * 0.28)], int(n * 0.075), (245, 245, 242, 255))
-    return im
-
-
-def _sign_turn_left(n=256):
-    """Svolta obbligatoria a sinistra (Fig. II 80/a)."""
-    im, d = _blue_disc(n)
-    c = n / 2
-    _arrow(d, [(c, c + n * 0.3), (c, c - n * 0.05), (c - n * 0.28, c - n * 0.05)], int(n * 0.07), (245, 245, 242, 255))
-    return im
-
-
-def _sign_turn_right(n=256):
-    """Svolta obbligatoria a destra (Fig. II 80/b)."""
-    im, d = _blue_disc(n)
-    c = n / 2
-    _arrow(d, [(c, c + n * 0.3), (c, c - n * 0.05), (c + n * 0.28, c - n * 0.05)], int(n * 0.07), (245, 245, 242, 255))
-    return im
-
-
-def _sign_no_turn(left, n=256):
-    """Divieto di svolta (Fig. II 62/63): freccia nera su disco bianco, barra rossa."""
-    im, d = _white_disc_red_ring(n)
-    c = n / 2
-    s = -1 if left else 1
-    _arrow(d, [(c, c + n * 0.24), (c, c - n * 0.02), (c + s * n * 0.2, c - n * 0.02)], int(n * 0.055), (20, 20, 20, 255))
-    d.line([(n * 0.2, n * 0.2), (n * 0.8, n * 0.8)], fill=(200, 28, 28, 255), width=int(n * 0.07))
-    return im
-
-
-def _sign_no_left_turn(n=256):
-    return _sign_no_turn(True, n)
-
-
-def _sign_no_right_turn(n=256):
-    return _sign_no_turn(False, n)
-
-
-def _sign_danger_bend(n=256):
-    """Pericolo: svolta / curve (Fig. II 1): triangolo rosso, freccia nera piegata."""
-    im = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.polygon([(n * 0.5, n * 0.06), (n * 0.94, n * 0.88), (n * 0.06, n * 0.88)], fill=(200, 28, 28, 255))
-    d.polygon([(n * 0.5, n * 0.2), (n * 0.82, n * 0.8), (n * 0.18, n * 0.8)], fill=(245, 245, 242, 255))
-    c = n / 2
-    _arrow(d, [(c - n * 0.12, c + n * 0.26), (c - n * 0.12, c - n * 0.02), (c + n * 0.18, c - n * 0.02)], int(n * 0.055), (20, 20, 20, 255))
-    return im
-
-
-def _sign_parking(n=256):
-    """Parcheggio (Fig. II 76): P bianca su quadrato blu."""
-    im, d = _blue_square(n)
-    _centred_text(d, n, "P", _font("LiberationSans-Bold.ttf", int(n * 0.55)), (245, 245, 242, 255))
-    return im
-
-
-def _sign_pedestrian_crossing(n=256):
-    """Attraversamento pedonale (Fig. II 84): pedone stilizzato e strisce, su quadrato blu."""
-    im, d = _blue_square(n)
-    for k in range(4):
-        x = n * (0.22 + k * 0.16)
-        d.rectangle([x, n * 0.68, x + n * 0.08, n * 0.86], fill=(245, 245, 242, 255))
-    c = n * 0.5
-    d.ellipse([c - n * 0.05, n * 0.2, c + n * 0.05, n * 0.3], fill=(20, 20, 20, 255))
-    d.line([(c, n * 0.3), (c, n * 0.52)], fill=(20, 20, 20, 255), width=int(n * 0.04))
-    d.line([(c, n * 0.36), (c - n * 0.09, n * 0.48)], fill=(20, 20, 20, 255), width=int(n * 0.035))
-    d.line([(c, n * 0.36), (c + n * 0.09, n * 0.44)], fill=(20, 20, 20, 255), width=int(n * 0.035))
-    d.line([(c, n * 0.52), (c - n * 0.08, n * 0.66)], fill=(20, 20, 20, 255), width=int(n * 0.035))
-    d.line([(c, n * 0.52), (c + n * 0.08, n * 0.66)], fill=(20, 20, 20, 255), width=int(n * 0.035))
-    return im
-
-
-def _sign_one_way(w=512, h=256):
-    """Senso unico (Fig. II 83): freccia bianca su rettangolo blu, 2:1."""
-    im = Image.new("RGBA", (w, h), (24, 74, 160, 255))
-    d = ImageDraw.Draw(im)
-    d.rectangle([5, 5, w - 6, h - 6], outline=(245, 245, 242, 255), width=4)
-    _arrow(d, [(w * 0.18, h / 2), (w * 0.82, h / 2)], int(h * 0.19), (245, 245, 242, 255))
-    return im
-
-
-def _sign_dead_end(n=256):
-    """Strada senza uscita (Fig. II 89): strada bianca a T con barra rossa in cima."""
-    im, d = _blue_square(n)
-    d.rectangle([n * 0.46, n * 0.3, n * 0.54, n * 0.82], fill=(245, 245, 242, 255))
-    d.rectangle([n * 0.22, n * 0.22, n * 0.78, n * 0.3], fill=(200, 28, 28, 255))
-    return im
-
-
-def _sign_ztl(n=256):
-    """Zona traffico limitato: pannello bianco con bordo rosso e scritta ZTL."""
-    im = Image.new("RGBA", (n, n), (245, 245, 242, 255))
-    d = ImageDraw.Draw(im)
-    d.rectangle([4, 4, n - 5, n - 5], outline=(200, 28, 28, 255), width=7)
-    _centred_text(d, n, "ZTL", _font("LiberationSans-Bold.ttf", int(n * 0.3)), (20, 20, 20, 255), y=n * 0.22)
-    _centred_text(d, n, "ZONA TRAFFICO", _font("LiberationSans-Bold.ttf", int(n * 0.09)), (20, 20, 20, 255), y=n * 0.58)
-    _centred_text(d, n, "LIMITATO", _font("LiberationSans-Bold.ttf", int(n * 0.09)), (20, 20, 20, 255), y=n * 0.68)
-    return im
-
-
-def _sign_bus_stop(n=256):
-    """Fermata autobus: autobus stilizzato bianco e scritta BUS, su quadrato blu."""
-    im, d = _blue_square(n)
-    d.rounded_rectangle([n * 0.2, n * 0.24, n * 0.8, n * 0.62], radius=10, fill=(245, 245, 242, 255))
-    d.rectangle([n * 0.26, n * 0.3, n * 0.74, n * 0.44], fill=(24, 74, 160, 255))
-    d.ellipse([n * 0.28, n * 0.56, n * 0.36, n * 0.64], fill=(20, 20, 20, 255))
-    d.ellipse([n * 0.64, n * 0.56, n * 0.72, n * 0.64], fill=(20, 20, 20, 255))
-    _centred_text(d, n, "BUS", _font("LiberationSans-Bold.ttf", int(n * 0.16)), (245, 245, 242, 255), y=n * 0.68)
-    return im
-
-
-
-
 def _granite_speckle(n=512):
     """speckled grey granite (IMG_4349): light grey ground, grains of black mica, dark grey and white quartz a few
     millimetres across (the texture covers 0.6 m)"""
@@ -500,48 +264,6 @@ MATERIALS.update({
     "concrete_bench": PBRMaterial(name="concrete_bench", baseColorFactor=[196, 192, 184, 255], metallicFactor=0.0, roughnessFactor=0.9),
     "sign_keep_right": PBRMaterial(name="sign_keep_right", baseColorTexture=_sign_keep_right(), alphaMode="MASK", alphaCutoff=0.5,
                                    metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_stop": PBRMaterial(name="sign_stop", baseColorTexture=_sign_stop(), alphaMode="MASK", alphaCutoff=0.5,
-                            metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_give_way": PBRMaterial(name="sign_give_way", baseColorTexture=_sign_give_way(), alphaMode="MASK", alphaCutoff=0.5,
-                                 metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_no_entry": PBRMaterial(name="sign_no_entry", baseColorTexture=_sign_no_entry(), alphaMode="MASK", alphaCutoff=0.5,
-                                metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_no_transit": PBRMaterial(name="sign_no_transit", baseColorTexture=_sign_no_transit(), alphaMode="MASK", alphaCutoff=0.5,
-                                  metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_no_parking": PBRMaterial(name="sign_no_parking", baseColorTexture=_sign_no_parking(), alphaMode="MASK", alphaCutoff=0.5,
-                                  metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_no_stopping": PBRMaterial(name="sign_no_stopping", baseColorTexture=_sign_no_stopping(), alphaMode="MASK", alphaCutoff=0.5,
-                                   metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_speed_30": PBRMaterial(name="sign_speed_30", baseColorTexture=_sign_speed_30(), alphaMode="MASK", alphaCutoff=0.5,
-                                metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_speed_50": PBRMaterial(name="sign_speed_50", baseColorTexture=_sign_speed_50(), alphaMode="MASK", alphaCutoff=0.5,
-                                metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_keep_left": PBRMaterial(name="sign_keep_left", baseColorTexture=_sign_keep_left(), alphaMode="MASK", alphaCutoff=0.5,
-                                 metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_ahead_only": PBRMaterial(name="sign_ahead_only", baseColorTexture=_sign_ahead_only(), alphaMode="MASK", alphaCutoff=0.5,
-                                  metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_turn_left": PBRMaterial(name="sign_turn_left", baseColorTexture=_sign_turn_left(), alphaMode="MASK", alphaCutoff=0.5,
-                                 metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_turn_right": PBRMaterial(name="sign_turn_right", baseColorTexture=_sign_turn_right(), alphaMode="MASK", alphaCutoff=0.5,
-                                  metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_no_left_turn": PBRMaterial(name="sign_no_left_turn", baseColorTexture=_sign_no_left_turn(), alphaMode="MASK", alphaCutoff=0.5,
-                                    metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_no_right_turn": PBRMaterial(name="sign_no_right_turn", baseColorTexture=_sign_no_right_turn(), alphaMode="MASK", alphaCutoff=0.5,
-                                     metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_danger_bend": PBRMaterial(name="sign_danger_bend", baseColorTexture=_sign_danger_bend(), alphaMode="MASK", alphaCutoff=0.5,
-                                   metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_parking": PBRMaterial(name="sign_parking", baseColorTexture=_sign_parking(), alphaMode="MASK", alphaCutoff=0.5,
-                               metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_pedestrian_crossing": PBRMaterial(name="sign_pedestrian_crossing", baseColorTexture=_sign_pedestrian_crossing(), alphaMode="MASK", alphaCutoff=0.5,
-                                           metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_one_way": PBRMaterial(name="sign_one_way", baseColorTexture=_sign_one_way(), alphaMode="MASK", alphaCutoff=0.5,
-                               metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_dead_end": PBRMaterial(name="sign_dead_end", baseColorTexture=_sign_dead_end(), alphaMode="MASK", alphaCutoff=0.5,
-                                metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_ztl": PBRMaterial(name="sign_ztl", baseColorTexture=_sign_ztl(), alphaMode="MASK", alphaCutoff=0.5,
-                           metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
-   "sign_bus_stop": PBRMaterial(name="sign_bus_stop", baseColorTexture=_sign_bus_stop(), alphaMode="MASK", alphaCutoff=0.5,
-                                metallicFactor=0.0, roughnessFactor=0.6, doubleSided=True),
     "stripes_yb": PBRMaterial(name="stripes_yb", baseColorTexture=_stripes_yb(), metallicFactor=0.0, roughnessFactor=0.7),
     "wood_weathered": PBRMaterial(name="wood_weathered", baseColorTexture=_wood_weathered(), metallicFactor=0.0, roughnessFactor=0.9),
     "canvas_brown": PBRMaterial(name="canvas_brown", baseColorFactor=[70, 58, 48, 255], metallicFactor=0.0, roughnessFactor=0.9, doubleSided=True),
@@ -1819,127 +1541,6 @@ def sign_keep_right() -> Model:
     m.add("pole_grey", box(0.06, 0.08, 0.04, (0, 2.0, -0.02)), box(0.06, 0.08, 0.04, (0, 2.4, -0.02)))
     return m
 
-def _pole_sign(mat, w=0.6, h=0.6, y0=1.9, backing="disc"):
-    """Cartello su palo grigio 2,55 m, faccia verso -z, come sign_keep_right.
-    backing "disc": disco grigio dietro il pannello; "box": scatola sottile."""
-    m = Model()
-    m.add("pole_grey", tube([(0, 0, 0), (0, 2.55, 0)], 0.03, 10))
-    y1 = y0 + h
-    m.add(mat, uv_quad((-w / 2, y0, -0.045), (w / 2, y0, -0.045), (w / 2, y1, -0.045), (-w / 2, y1, -0.045),
-                       uv=((1, 0), (0, 0), (0, 1), (1, 1))))
-    if backing == "disc":
-        m.add("pole_grey", disc(w / 2, 0.012, (0, (y0 + y1) / 2, -0.035), axis="z", seg=24))
-    else:
-        m.add("pole_grey", box(w + 0.02, h + 0.02, 0.02, (0, (y0 + y1) / 2, -0.03)))
-    return m
-
-
-def sign_stop() -> Model:
-    """STOP, ottagono 0,60 m a 2,2 m."""
-    return _pole_sign("sign_stop")
-
-
-def sign_give_way() -> Model:
-    """Dare precedenza, triangolo 0,60 m a 2,2 m."""
-    return _pole_sign("sign_give_way")
-
-
-def sign_no_entry() -> Model:
-    """Divieto di accesso."""
-    return _pole_sign("sign_no_entry")
-
-
-def sign_no_transit() -> Model:
-    """Divieto di transito."""
-    return _pole_sign("sign_no_transit")
-
-
-def sign_no_parking() -> Model:
-    """Divieto di sosta."""
-    return _pole_sign("sign_no_parking")
-
-
-def sign_no_stopping() -> Model:
-    """Divieto di fermata."""
-    return _pole_sign("sign_no_stopping")
-
-
-def sign_speed_30() -> Model:
-    """Limite 30 km/h."""
-    return _pole_sign("sign_speed_30")
-
-
-def sign_speed_50() -> Model:
-    """Limite 50 km/h."""
-    return _pole_sign("sign_speed_50")
-
-
-def sign_keep_left() -> Model:
-    """Passaggio obbligatorio a sinistra."""
-    return _pole_sign("sign_keep_left")
-
-
-def sign_ahead_only() -> Model:
-    """Passaggio obbligatorio dritto."""
-    return _pole_sign("sign_ahead_only")
-
-
-def sign_turn_left() -> Model:
-    """Svolta obbligatoria a sinistra."""
-    return _pole_sign("sign_turn_left")
-
-
-def sign_turn_right() -> Model:
-    """Svolta obbligatoria a destra."""
-    return _pole_sign("sign_turn_right")
-
-
-def sign_no_left_turn() -> Model:
-    """Divieto di svolta a sinistra."""
-    return _pole_sign("sign_no_left_turn")
-
-
-def sign_no_right_turn() -> Model:
-    """Divieto di svolta a destra."""
-    return _pole_sign("sign_no_right_turn")
-
-
-def sign_danger_bend() -> Model:
-    """Pericolo: svolta / curve."""
-    return _pole_sign("sign_danger_bend")
-
-
-def sign_parking() -> Model:
-    """Parcheggio, quadrato 0,60 m."""
-    return _pole_sign("sign_parking", backing="box")
-
-
-def sign_pedestrian_crossing() -> Model:
-    """Attraversamento pedonale, quadrato 0,60 m."""
-    return _pole_sign("sign_pedestrian_crossing", backing="box")
-
-
-def sign_one_way() -> Model:
-    """Senso unico, rettangolo 0,80 x 0,40 m."""
-    return _pole_sign("sign_one_way", w=0.8, h=0.4, y0=2.05, backing="box")
-
-
-def sign_dead_end() -> Model:
-    """Strada senza uscita, quadrato 0,60 m."""
-    return _pole_sign("sign_dead_end", backing="box")
-
-
-def sign_ztl() -> Model:
-    """Zona traffico limitato, quadrato 0,60 m."""
-    return _pole_sign("sign_ztl", backing="box")
-
-
-def sign_bus_stop() -> Model:
-    """Fermata autobus, quadrato 0,60 m."""
-    return _pole_sign("sign_bus_stop", backing="box")
-
-
-
 def kerb_nose_striped() -> Model:
     """IMG_4345: the painted nose of the spartitraffico, a half ring of kerb 0.15 m high, 0.2 m wide, yellow and
     black. For a median 3.4 m wide; origin at the centre of the half circle, the nose towards -z."""
@@ -2281,6 +1882,161 @@ def bins_recycling() -> Model:
     return m
 
 
+# ----------------------------------------------------------------------------- trees for the object editor
+# Common in Carloforte's streets, squares and gardens: generic shapes and sizes of the species, no particular tree.
+
+def _frond_texture(w=96, h=512):
+    """a pinnate palm leaf on transparent (tip at the top): midrib and stiff leaflets angled towards the tip"""
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    rnd = np.random.default_rng(4)
+    c = w / 2
+    for y in range(h - 8, 6, -5):
+        t = y / h                                        # 0 at the tip, 1 at the base
+        span = c * 0.98 * math.sin(math.pi * min(1.0, (1 - t) * 1.1 + 0.05)) ** 0.7 * (0.35 if t > 0.92 else 1)
+        g = rnd.uniform(0.85, 1.1)
+        col = (int(92 * g), int(130 * g), int(58 * g), 255)
+        for sgn in (-1, 1):
+            d.line([(c, y), (c + sgn * span, y - span * 0.55)], fill=col, width=3)
+    d.line([(c, 0), (c, h)], fill=(150, 140, 86, 255), width=4)
+    return im
+
+
+MATERIALS.update({
+    "frond": PBRMaterial(name="frond", baseColorTexture=_frond_texture(), alphaMode="MASK", alphaCutoff=0.5,
+                         metallicFactor=0.0, roughnessFactor=0.75, doubleSided=True),
+    "needles": PBRMaterial(name="needles", baseColorTexture=_leaves((0.55, 0.72, 0.6)), alphaMode="MASK", alphaCutoff=0.5,
+                           metallicFactor=0.0, roughnessFactor=0.85, doubleSided=True),
+    "leaves_olive": PBRMaterial(name="leaves_olive", baseColorTexture=_leaves((1.05, 1.02, 0.85)), alphaMode="MASK",
+                                alphaCutoff=0.5, metallicFactor=0.0, roughnessFactor=0.85, doubleSided=True),
+    "leaves_dark": PBRMaterial(name="leaves_dark", baseColorTexture=_leaves((0.8, 0.88, 0.8)), alphaMode="MASK",
+                               alphaCutoff=0.5, metallicFactor=0.0, roughnessFactor=0.85, doubleSided=True),
+    "flowers_pink": PBRMaterial(name="flowers_pink", baseColorFactor=[226, 112, 150, 255], metallicFactor=0.0,
+                                roughnessFactor=0.7, doubleSided=True),
+    "bark_palm": PBRMaterial(name="bark_palm", baseColorFactor=[122, 102, 78, 255], metallicFactor=0.0, roughnessFactor=0.95),
+    "bark_pine": PBRMaterial(name="bark_pine", baseColorFactor=[98, 74, 58, 255], metallicFactor=0.0, roughnessFactor=0.95),
+    "bark_olive": PBRMaterial(name="bark_olive", baseColorFactor=[112, 104, 92, 255], metallicFactor=0.0, roughnessFactor=0.95),
+})
+
+
+def _ribbon(path, width, normal_hint=(0, 1, 0)) -> trimesh.Trimesh:
+    """a strip of `width` along a 3D polyline, flat across (as a palm frond), UV u across and v from base to tip"""
+    path = np.asarray(path, float)
+    n = len(path)
+    verts, uv = [], []
+    for i, p in enumerate(path):
+        t = path[min(i + 1, n - 1)] - path[max(i - 1, 0)]
+        t /= np.linalg.norm(t)
+        side = np.cross(t, normal_hint)
+        if np.linalg.norm(side) < 1e-6:
+            side = np.array([1.0, 0, 0])
+        side /= np.linalg.norm(side)
+        w = width / 2
+        verts += [p - side * w, p + side * w]
+        v = i / (n - 1)
+        uv += [(0, v), (1, v)]
+    faces = []
+    for i in range(n - 1):
+        a, b = 2 * i, 2 * i + 2
+        faces += [[a, a + 1, b + 1], [a, b + 1, b]]
+    m = trimesh.Trimesh(np.array(verts), np.array(faces), process=False)
+    m.metadata["uv"] = np.array(uv)
+    return m
+
+
+def albero_palma() -> Model:
+    """Canary Island date palm (Phoenix canariensis), as along the lungomare and in the squares: a thick trunk
+    5 m high covered with the scars of old leaf bases, a dense crown of long arching fronds, 11 m across."""
+    m = Model()
+    H = 5.0
+    prof = [(0.48, 0.0), (0.42, 0.3)] + [(0.4 - 0.04 * t, 0.3 + t * (H - 0.6)) for t in np.linspace(0.05, 1, 10)] + [(0.5, H), (0.3, H + 0.45), (0.0, H + 0.55)]
+    m.add("bark_palm", lathe(prof, seg=_n(20, 8), mod=lambda t, y: 1 + 0.06 * math.cos(9 * t + y * 7) * math.cos(y * 18)))
+    rnd = np.random.default_rng(11)
+    count = _n(64, 20)
+    for k in range(count):
+        az = k * 2.39996 + rnd.uniform(-0.1, 0.1)                 # golden angle: no gaps
+        el = rnd.uniform(-0.35, 0.65) if k > 6 else rnd.uniform(0.7, 1.05)
+        L = rnd.uniform(4.2, 5.2)
+        base = np.array([0.0, H + 0.3, 0.0])
+        d = np.array([math.cos(az) * math.cos(el), math.sin(el), math.sin(az) * math.cos(el)])
+        pts = []
+        for t in np.linspace(0, 1, _n(7, 3)):
+            q = base + d * L * t
+            q[1] -= 1.6 * (L / 4.6) * t * t * (1.2 - max(0.0, d[1]))     # the frond arches over
+            pts.append(q)
+        m.add("frond", _ribbon(pts, 1.2))
+    m.add("bark_palm", *[tube([(0, H + 0.2, 0), (math.cos(a) * 0.55, H - 0.2, math.sin(a) * 0.55)], 0.06, 5)
+                         for a in np.linspace(0, 2 * math.pi, _n(10, 4), endpoint=False)])
+    return m
+
+
+def albero_pino() -> Model:
+    """Stone pine (Pinus pinea): a tall leaning trunk branching under a flat umbrella crown, 12 m high, 10 m across."""
+    m = Model()
+    trunk = spline([(0, 0, 0), (0.3, 3.0, 0.1), (0.7, 6.5, 0.0), (0.8, 8.8, -0.1)], _n(14, 6))
+    m.add("bark_pine", tube(trunk, 0.32, _n(10, 6), radius_end=0.18))
+    rnd = np.random.default_rng(7)
+    top = np.array([0.8, 8.8, -0.1])
+    heads = []
+    for k in range(6):
+        a = k * math.pi / 3 + rnd.uniform(-0.3, 0.3)
+        r = rnd.uniform(2.2, 3.6)
+        end = top + np.array([math.cos(a) * r, rnd.uniform(1.2, 2.4), math.sin(a) * r])
+        m.add("bark_pine", tube(spline([top, top + (end - top) * 0.5 + (0, 0.4, 0), end], 6), 0.13, 6, radius_end=0.05))
+        heads.append(end)
+    heads.append(top + (0, 2.6, 0))
+    for i, (x, y, z) in enumerate(heads):
+        m.add("needles", *_leaf_ball("needles", x, y + 0.3, z, 2.0, 0.75, 2.0, _n(95, 24), 0.9, 20 + i))
+    return m
+
+
+def albero_ficus() -> Model:
+    """Street ficus (Ficus microcarpa) clipped round, as along the lungomare and Via Roma: a smooth grey trunk of
+    2.3 m under a dense dome 5 m across, 6 m high."""
+    m = Model()
+    m.add("trunk", tube(spline([(0, 0, 0), (0.05, 1.2, 0.02), (0, 2.4, 0)], 6), 0.2, _n(10, 6), radius_end=0.15))
+    for k in range(4):
+        a = k * math.pi / 2 + 0.4
+        m.add("trunk", tube([(0, 2.2, 0), (math.cos(a) * 1.0, 3.4, math.sin(a) * 1.0)], 0.1, 6, radius_end=0.05))
+    m.add("leaves_dark", *_leaf_ball("leaves_dark", 0, 4.1, 0, 2.4, 1.7, 2.4, _n(420, 80), 0.55, 31))
+    m.add("leaves", *_leaf_ball("leaves", 0, 4.3, 0, 2.2, 1.6, 2.2, _n(160, 30), 0.5, 32))
+    return m
+
+
+def albero_olivo() -> Model:
+    """Olive tree (Olea europaea): a short gnarled trunk opening into three limbs, a loose silvery crown, 5 m."""
+    m = Model()
+    m.add("bark_olive", tube(spline([(0, 0, 0), (0.15, 0.6, 0.05), (-0.05, 1.3, 0.0)], 8), 0.3, _n(10, 6), radius_end=0.2))
+    rnd = np.random.default_rng(5)
+    for k in range(3):
+        a = k * 2.1 + 0.3
+        end = (math.cos(a) * 1.3, rnd.uniform(2.8, 3.4), math.sin(a) * 1.3)
+        m.add("bark_olive", tube(spline([(-0.05, 1.2, 0), (math.cos(a) * 0.6, 2.0, math.sin(a) * 0.6), end], 8), 0.15, 6, radius_end=0.05))
+        m.add("leaves_olive", *_leaf_ball("leaves_olive", end[0], end[1] + 0.6, end[2], 1.3, 0.9, 1.3, _n(130, 30), 0.42, 40 + k))
+    m.add("leaves_olive", *_leaf_ball("leaves_olive", 0, 4.0, 0, 1.4, 0.8, 1.4, _n(110, 24), 0.42, 44))
+    return m
+
+
+def albero_oleandro() -> Model:
+    """Oleander shrub (Nerium oleander) in flower, pink, as in many gardens and along the roads: 2.6 m."""
+    m = Model()
+    rnd = np.random.default_rng(9)
+    for k in range(7):
+        a = k * 0.9
+        m.add("trunk", tube([(math.cos(a) * 0.08, 0, math.sin(a) * 0.08), (math.cos(a) * 0.6, 1.6, math.sin(a) * 0.6)], 0.03, 5))
+    m.add("leaves_dark", *_leaf_ball("leaves_dark", 0, 1.75, 0, 1.15, 0.85, 1.15, _n(230, 50), 0.4, 51))
+    m.add("flowers_pink", *_leaf_ball("flowers_pink", 0, 1.85, 0, 1.2, 0.88, 1.2, _n(360, 60), 0.14, 52))
+    return m
+
+
+def cespuglio_pittosporo() -> Model:
+    """Pittosporum bush (Pittosporum tobira) clipped round on the ground, as in the flower beds: 1.3 m."""
+    m = Model()
+    m.add("leaves_dark", *_leaf_ball("leaves_dark", 0, 0.65, 0, 0.75, 0.6, 0.75, _n(170, 40), 0.36, 61))
+    m.add("leaves", *_leaf_ball("leaves", 0, 0.7, 0, 0.7, 0.55, 0.7, _n(60, 14), 0.34, 62))
+    return m
+
+
 ASSETS = {
     "lamp_three_lanterns": lamp_three_lanterns,
     "cabin_ormeggiatori": cabin_ormeggiatori,
@@ -2298,27 +2054,6 @@ ASSETS = {
     "planter_round_palm": planter_round_palm,
     "bench_stone_block": bench_stone_block,
     "sign_keep_right": sign_keep_right,
-   "sign_stop": sign_stop,
-   "sign_give_way": sign_give_way,
-   "sign_no_entry": sign_no_entry,
-   "sign_no_transit": sign_no_transit,
-   "sign_no_parking": sign_no_parking,
-   "sign_no_stopping": sign_no_stopping,
-   "sign_speed_30": sign_speed_30,
-   "sign_speed_50": sign_speed_50,
-   "sign_keep_left": sign_keep_left,
-   "sign_ahead_only": sign_ahead_only,
-   "sign_turn_left": sign_turn_left,
-   "sign_turn_right": sign_turn_right,
-   "sign_no_left_turn": sign_no_left_turn,
-   "sign_no_right_turn": sign_no_right_turn,
-   "sign_danger_bend": sign_danger_bend,
-   "sign_parking": sign_parking,
-   "sign_pedestrian_crossing": sign_pedestrian_crossing,
-   "sign_one_way": sign_one_way,
-   "sign_dead_end": sign_dead_end,
-   "sign_ztl": sign_ztl,
-   "sign_bus_stop": sign_bus_stop,
     "kerb_nose_striped": kerb_nose_striped,
     "lamp_lungomare_double": lamp_lungomare_double,
     "lamp_lungomare_swan": lamp_lungomare_swan,
@@ -2363,16 +2098,134 @@ ASSETS = {
     "bench_lungomare": bench_lungomare,
     "railing_segment": railing_segment,
     "madonna_stella_maris": madonna_stella_maris,
+    "albero_palma": albero_palma,
+    "albero_pino": albero_pino,
+    "albero_ficus": albero_ficus,
+    "albero_olivo": albero_olivo,
+    "albero_oleandro": albero_oleandro,
+    "cespuglio_pittosporo": cespuglio_pittosporo,
 }
+
+
+# ----------------------------------------------------------------------------- the editor's catalogue
+# Each asset's name in Italian and its category in the object editor (index.json: "label", "category"; the road
+# signs also a "group"). The categories show in this order.
+CATEGORIES = ["Cartelli stradali", "Alberi e piante", "Sedie", "Tavolini", "Panchine", "Illuminazione",
+              "Ombrelloni e coperture", "Barriere e dissuasori", "Arredo urbano", "Porto", "Monumenti"]
+CATALOG = {
+    "albero_palma": ("Palma delle Canarie", "Alberi e piante"),
+    "albero_pino": ("Pino domestico", "Alberi e piante"),
+    "albero_ficus": ("Ficus da viale", "Alberi e piante"),
+    "albero_olivo": ("Olivo", "Alberi e piante"),
+    "albero_oleandro": ("Oleandro in fiore", "Alberi e piante"),
+    "cespuglio_pittosporo": ("Cespuglio di pittosporo", "Alberi e piante"),
+    "pot_topiary": ("Ficus a palla in vaso", "Alberi e piante"),
+    "pot_ficus_variegated": ("Ficus variegato in vaso", "Alberi e piante"),
+    "planter_rect_ficus": ("Fioriera con ficus", "Alberi e piante"),
+    "planter_terracotta": ("Vaso in terracotta", "Alberi e piante"),
+    "planter_barrel_cactus": ("Vaso con cactus", "Alberi e piante"),
+    "planter_square_white": ("Fioriera quadrata bianca", "Alberi e piante"),
+    "planter_pot_round": ("Vaso tondo", "Alberi e piante"),
+    "planter_palm": ("Aiuola della palma", "Alberi e piante"),
+    "planter_box_hedge": ("Fioriera con siepe", "Alberi e piante"),
+    "planter_round_palm": ("Vaso tondo con palma", "Alberi e piante"),
+    "chair_resin_black": ("Sedia in resina nera", "Sedie"),
+    "chair_resin_beige": ("Sedia in resina beige", "Sedie"),
+    "cafe_chair": ("Sedia da bar", "Sedie"),
+    "cafe_chair_rattan": ("Sedia in rattan", "Sedie"),
+    "cafe_chair_wood": ("Sedia in legno", "Sedie"),
+    "chair_textilene_grey": ("Sedia in textilene grigia", "Sedie"),
+    "table_mosaic": ("Tavolino a mosaico", "Tavolini"),
+    "table_black": ("Tavolino nero", "Tavolini"),
+    "cafe_table": ("Tavolino da bar", "Tavolini"),
+    "cafe_table_round": ("Tavolino tondo", "Tavolini"),
+    "table_round_beige": ("Tavolino tondo beige", "Tavolini"),
+    "bench_black_metal": ("Panchina in metallo nero", "Panchine"),
+    "bench_lungomare": ("Panchina del lungomare", "Panchine"),
+    "bench_stone_block": ("Panchina in granito e legno", "Panchine"),
+    "lamp_lungomare_double": ("Lampione doppio del lungomare", "Illuminazione"),
+    "lamp_lungomare_swan": ("Lampione a collo di cigno", "Illuminazione"),
+    "lamp_piazza_four": ("Lampione a quattro luci", "Illuminazione"),
+    "lamp_quay_lantern": ("Lanterna della banchina", "Illuminazione"),
+    "lamp_wall_bracket": ("Lanterna a muro", "Illuminazione"),
+    "lamp_wall_lantern": ("Lanterna a muro classica", "Illuminazione"),
+    "lamp_hanging": ("Lanterna sospesa", "Illuminazione"),
+    "lamp_double_bell_grey": ("Lampione doppio grigio", "Illuminazione"),
+    "parasol_large": ("Ombrellone grande", "Ombrelloni e coperture"),
+    "parasol_square_dark": ("Ombrellone quadrato scuro", "Ombrelloni e coperture"),
+    "cafe_umbrella": ("Ombrellone da bar", "Ombrelloni e coperture"),
+    "canopy_cipollina": ("Tenda del Bar Cipollina", "Ombrelloni e coperture"),
+    "gazebo": ("Gazebo", "Ombrelloni e coperture"),
+    "pergola_bunker": ("Pergola", "Ombrelloni e coperture"),
+    "barrier_yellow": ("Transenna gialla", "Barriere e dissuasori"),
+    "barrier_arm": ("Sbarra", "Barriere e dissuasori"),
+    "bollard_ornate": ("Dissuasore in ghisa", "Barriere e dissuasori"),
+    "bollard_chain_grey": ("Paletto con catena", "Barriere e dissuasori"),
+    "granite_cube": ("Cubo di granito", "Barriere e dissuasori"),
+    "railing_segment": ("Ringhiera del lungomare", "Barriere e dissuasori"),
+    "lattice_screen": ("Grigliato", "Barriere e dissuasori"),
+    "kerb_nose_striped": ("Testata dello spartitraffico", "Barriere e dissuasori"),
+    "bin_cast_iron": ("Cestino in ghisa", "Arredo urbano"),
+    "menu_board_black": ("Lavagna del menu", "Arredo urbano"),
+    "banner_screen_napoleone": ("Paravento del Bar Napoleone", "Arredo urbano"),
+    "sign_cipollina": ("Insegna del Bar Cipollina", "Arredo urbano"),
+    "bitta": ("Bitta", "Porto"),
+    "crane_molo": ("Gru storica del molo", "Porto"),
+    "cabin_ormeggiatori": ("Cabina degli ormeggiatori", "Porto"),
+    "lamp_three_lanterns": ("Lampione a tre lanterne", "Illuminazione"),
+    "bins_recycling": ("Cassonetti della differenziata", "Arredo urbano"),
+    "kerb_block_yellow": ("Cordolo giallo", "Barriere e dissuasori"),
+    "bollard_quay": ("Colonnina della banchina", "Porto"),
+    "monument_carlo_emanuele": ("Monumento a Carlo Emanuele III", "Monumenti"),
+    "madonna_stella_maris": ("Madonna Stella Maris", "Monumenti"),
+    "sign_keep_right": ("Passaggio obbligatorio a destra (spartitraffico)", "Cartelli stradali"),
+}
+
+# The 21 signs of an earlier change were listed without their files: these names, if anyone placed one, now load
+# the matching sign of road_signs.py. Not shown in the catalogue.
+SIGN_ALIASES = {
+    "sign_stop": "cartello_stop", "sign_give_way": "cartello_dare_precedenza", "sign_no_entry": "cartello_senso_vietato",
+    "sign_no_transit": "cartello_divieto_transito", "sign_no_parking": "cartello_divieto_sosta",
+    "sign_no_stopping": "cartello_divieto_fermata", "sign_speed_30": "cartello_limite_30", "sign_speed_50": "cartello_limite_50",
+    "sign_keep_left": "cartello_passaggio_sinistra", "sign_ahead_only": "cartello_obbligo_diritto",
+    "sign_turn_left": "cartello_obbligo_sinistra", "sign_turn_right": "cartello_obbligo_destra",
+    "sign_no_left_turn": "cartello_no_svolta_sinistra", "sign_no_right_turn": "cartello_no_svolta_destra",
+    "sign_danger_bend": "cartello_curva_destra", "sign_parking": "cartello_parcheggio",
+    "sign_pedestrian_crossing": "cartello_attraversamento", "sign_one_way": "cartello_senso_unico",
+    "sign_dead_end": "cartello_senza_uscita", "sign_ztl": "cartello_ztl", "sign_bus_stop": "cartello_fermata_bus",
+}
+
+
+def catalogue(entries: list[dict]) -> list[dict]:
+    """label and category on every entry (missing ones: "Altro"), sorted by category"""
+    for e in entries:
+        if "category" not in e:
+            label, cat = CATALOG.get(e["name"], (e["name"].replace("_", " "), "Altro"))
+            e["label"], e["category"] = label, cat
+    order = {c: i for i, c in enumerate(CATEGORIES)}
+    return sorted(entries, key=lambda e: order.get(e["category"], len(order)))
 
 
 if __name__ == "__main__":
     import json
+    import road_signs
     index = [fn().save(name) for name, fn in ASSETS.items()]
     LOD = 0.3                                   # light copies for distance
     for name, fn in ASSETS.items():
         fn().save(name + "_lo")
     LOD = 1.0
-    (OUT / "index.json").write_text(json.dumps(index, indent=1) + "\n")
+    signs = road_signs.build_all()
+    by_name = {e["name"]: e for e in signs}
+    # The street signs of pipeline/heroes/src/segni_stradali.py use these names with the face along local -z,
+    # while the faces of road_signs.py look along +z: the aliases are the same signs turned half round.
+    half_turn = trimesh.transformations.rotation_matrix(math.pi, (0, 1, 0))
+    for old, new in SIGN_ALIASES.items():
+        for suffix in ("", "_lo"):
+            scene = trimesh.load(OUT / f"{new}{suffix}.glb", force="scene")
+            scene.apply_transform(half_turn)
+            (OUT / f"{old}{suffix}.glb").write_bytes(scene.export(file_type="glb"))
+        signs.append({**by_name[new], "name": old, "hidden": True})
+    index = catalogue(index + signs)
+    (OUT / "index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n")
     for a in index:
-        print(f"{a['name']:28s} {a['triangles']:7d} tris  {a['size_m']}")
+        print(f"{a['name']:32s} {a['triangles']:7d} tris  {a['size_m']}  {a['category']}: {a['label']}")

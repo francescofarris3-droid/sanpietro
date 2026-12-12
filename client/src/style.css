@@ -392,3 +392,25 @@ body.touch #p-social .hint2, body.touch #p-social button[data-soc="peace"] { dis
 /* the new-version banner (version.ts): shown during play when a newer deploy is live */
 #new-version { position: fixed; z-index: 45; top: 64px; left: 50%; transform: translateX(-50%); padding: 8px 16px; border: 1px solid rgba(240,194,122,.7); border-radius: 999px; background: rgba(10,25,40,.88); color: #fff; font: 600 14px system-ui; cursor: pointer; box-shadow: 0 2px 12px rgba(0,0,0,.45); }
 #new-version:hover, #new-version:focus-visible { background: rgba(40,60,80,.92); outline: none; }
+/* the object editor's catalogue (catalog.ts): tabs by category, thumbnails, search */
+#catalog[hidden] { display: none; }
+#catalog { position: fixed; inset: 6vh 50% auto auto; transform: translateX(50%); width: min(880px, 94vw); height: min(640px, 80vh); display: flex; flex-direction: column; border-radius: 14px; background: rgba(10,25,40,.94); color: #fff; font: 13px/1.35 system-ui; z-index: 40; box-shadow: 0 10px 40px #0008; pointer-events: auto; }
+#catalog .cat-head { display: flex; align-items: center; gap: 10px; padding: 10px 12px 6px; }
+#catalog .cat-head b { font-size: 15px; white-space: nowrap; }
+#catalog .cat-head input { flex: 1; min-width: 0; padding: 7px 10px; border-radius: 8px; border: 1px solid #fff5; background: #0007; color: #fff; font: 14px system-ui; }
+#catalog .cat-x { border: 0; background: #fff2; color: #fff; width: 32px; height: 32px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+#catalog .cat-tabs { display: flex; gap: 5px; padding: 0 12px 8px; overflow-x: auto; flex: none; touch-action: pan-x; }
+#catalog .cat-tabs button { flex: none; border: 1px solid #fff3; background: #ffffff12; color: #fff; padding: 6px 10px; border-radius: 16px; cursor: pointer; font: 600 12px system-ui; }
+#catalog .cat-tabs button.on { background: #f0c27a; color: #1a2530; border-color: #f0c27a; }
+#catalog .cat-tabs small { opacity: .7; font-weight: 400; }
+#catalog .cat-body { flex: 1; overflow-y: auto; padding: 0 12px 12px; touch-action: pan-y; overscroll-behavior: contain; }
+#catalog h3 { margin: 10px 0 6px; font: 700 12px system-ui; text-transform: uppercase; letter-spacing: .06em; opacity: .75; }
+#catalog .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+#catalog .cat-grid button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border-radius: 10px; border: 1px solid #fff2; background: #ffffff0d; color: #fff; cursor: pointer; font: 11px/1.2 system-ui; min-height: 104px; }
+#catalog .cat-grid button:hover, #catalog .cat-grid button:focus-visible { border-color: #f0c27a; background: #f0c27a22; }
+#catalog .cat-grid img { width: 64px; height: 64px; object-fit: contain; }
+#catalog .cat-sym { width: 64px; height: 64px; display: grid; place-items: center; font-size: 36px; }
+#catalog .cat-grid span:last-child { text-align: center; overflow-wrap: anywhere; }
+body.touch #catalog { inset: 2vh 50% auto auto; height: 92vh; }
+body.touch #catalog .cat-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+body.touch #catalog .cat-grid img, body.touch #catalog .cat-sym { width: 52px; height: 52px; }

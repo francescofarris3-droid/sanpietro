@@ -7,6 +7,7 @@ import { lampLight, type IslandLamps } from './daynight';
 import type { Ground } from './player';
 import { applyOp, emptyEdits, inverse, type Edits, type Op, type Pose } from './edits';
 import { esc, type Carry, type Sync } from './sync';
+import { Catalog, labelOf, type AssetInfo } from './catalog';
 
 /** One movable thing: a library asset (Object3D) or an island street lamp (instance of the lamp InstancedMesh). */
 /** the posts ([u, w]) and walls ([u0, w0, u1, w1]) of open structures, in the model's frame */
@@ -48,7 +49,7 @@ const empty = emptyEdits;
 /**
  * Object editor: in edit mode (E, or ✎ on phones) the nearest object in front of the player is highlighted; it can be picked up
  * and put down elsewhere (click / ✋), turned (Q R / ⟲ ⟳), deleted (X / 🗑), and new objects of every library asset
- * can be placed (N, mouse wheel to change type / ＋ ◀ ▶). Ctrl+Z undoes. Edits are kept in the browser
+ * can be placed (N or ＋ opens the catalogue by category; mouse wheel / ◀ ▶ the next of the same category). Ctrl+Z undoes. Edits are kept in the browser
  * (localStorage) and can be exported as JSON. Objects are picked by walking up to them, carried in front of the player. Lamps keep working after being moved or added.
  */
 export class Editor {
@@ -61,10 +62,14 @@ export class Editor {
   private sync?: Sync;
   private status = '';
   private assets: string[] = [];
+  private info = new Map<string, AssetInfo>();
+  /** the objects to place, by category (N / ＋) */
+  catalog = new Catalog();
+  /** the catalogue opened or closed (main.ts: the pointer is freed to pick, taken back after) */
+  onCatalog?: (open: boolean) => void;
   private target?: Item;
   private carried?: Item;
   private placing?: { asset: string; obj?: THREE.Object3D; loading?: boolean };
-  private assetIdx = 0;
   private box = new THREE.Box3Helper(new THREE.Box3(), 0xffd34d);
   private ui: HTMLDivElement;
 
@@ -81,9 +86,13 @@ export class Editor {
     this.ui.id = 'editor';
     this.ui.hidden = true;
     document.body.appendChild(this.ui);
-    fetch(`${BASE}library/index.json`).then((r) => r.json()).then((ix: { name: string }[]) => {
-      this.assets = ix.map((a) => a.name).filter((n) => !n.endsWith('_lo'));
+    fetch(`${BASE}library/index.json`).then((r) => r.json()).then((ix: AssetInfo[]) => {
+      for (const a of ix) this.info.set(a.name, a);
+      this.assets = ix.filter((a) => !a.hidden && !a.name.endsWith('_lo')).map((a) => a.name);
+      this.catalog.setAssets(ix);
     }).catch(() => { /* no library */ });
+    this.catalog.onPick = (name) => this.place(name);
+    this.catalog.onClose = () => { this.onCatalog?.(false); this.render(); };
     if (lamps) {
       for (let i = 0; i < lamps.pos.length / 3; i++) {
         const x = lamps.pos[i * 3], z = lamps.pos[i * 3 + 1], y = lamps.pos[i * 3 + 2];
@@ -330,7 +339,7 @@ export class Editor {
   toggle(on = !this.active) {
     this.active = on;
     this.ui.hidden = !on;
-    if (!on) { this.drop(); this.stopPlacing(); this.box.visible = false; }
+    if (!on) { this.catalog.close(); this.drop(); this.stopPlacing(); this.box.visible = false; }
     this.render();
   }
 
@@ -436,14 +445,28 @@ export class Editor {
     const p = this.pose(it); p.yaw += dir * Math.PI / 12;
     this.commit({ k: 'move', key: it.key, p });
   }
-  /** start placing new objects (or change type while placing) */
+  /** N / ＋: open the catalogue (or stop placing); step: while placing, the next or previous object of its category */
   add(step = 0) {
     if (!this.active || !this.assets.length) return;
+    if (step === 0) {
+      if (this.catalog.isOpen) { this.catalog.close(); return; }
+      this.drop();
+      if (this.placing) { this.stopPlacing(); this.render(); return; }
+      this.catalog.open();
+      this.onCatalog?.(true);
+      return;
+    }
+    if (!this.placing) return;
+    const f = this.catalog.find(this.placing.asset);
+    const list = f ? f.cat.items.map((a) => a.name) : this.assets;
+    const i = f ? f.i : Math.max(0, this.assets.indexOf(this.placing.asset));
+    this.place(list[(i + step + list.length) % list.length]);
+  }
+  /** start placing a new object of this library asset */
+  place(asset: string) {
+    if (!this.active) return;
     this.drop();
-    if (this.placing && step === 0) { this.stopPlacing(); this.render(); return; }
-    this.assetIdx = (this.assetIdx + step + this.assets.length) % this.assets.length;
-    const asset = this.assets[this.assetIdx];
-        this.stopPlacing();
+    this.stopPlacing();
     const pl: { asset: string; obj?: THREE.Object3D } = { asset };
     this.placing = pl;
     libraryAsset(asset, this.lampUniform).then((o) => {
@@ -451,6 +474,13 @@ export class Editor {
       pl.obj = o; o.position.copy(this.front(1.8)); o.rotation.y = this.anchor().heading + this.carryYaw; this.scene.add(o);
     });
     this.render();
+  }
+  /** the catalogue on the category of what is being placed (C / ☰) */
+  openCatalog() {
+    if (!this.active) return;
+    const f = this.placing && this.catalog.find(this.placing.asset);
+    this.catalog.open(f ? f.cat.name : undefined);
+    this.onCatalog?.(true);
   }
   private stopPlacing() {
     if (this.placing?.obj) this.scene.remove(this.placing.obj);
@@ -486,16 +516,18 @@ export class Editor {
       if (e.target instanceof HTMLInputElement) return;
       if (e.code === 'KeyE') { this.toggle(); return; }
       if (!this.active) return;
+      if (this.catalog.isOpen) { if (e.code === 'Escape' || e.code === 'KeyN') this.catalog.close(); return; }
       if (e.code === 'KeyX' || e.code === 'Delete' || e.code === 'Backspace') this.remove();
       else if (e.code === 'KeyQ') this.rotate(1);
       else if (e.code === 'KeyR') this.rotate(-1);
       else if (e.code === 'KeyN') this.add();
+      else if (e.code === 'KeyC' && this.placing) this.openCatalog();
       else if (e.code === 'KeyZ' && (e.ctrlKey || e.metaKey)) this.undoLast();
       else if (e.code === 'KeyG') this.primary();
       else if (e.code === 'Escape') { this.drop(); this.stopPlacing(); this.render(); }
     });
     addEventListener('mousedown', (e) => { if (this.active && document.pointerLockElement && e.button === 0) this.primary(); });
-    addEventListener('wheel', (e) => { if (this.active && this.placing) this.add(Math.sign(e.deltaY)); }, { passive: true });
+    addEventListener('wheel', (e) => { if (this.active && this.placing && !this.catalog.isOpen) this.add(Math.sign(e.deltaY)); }, { passive: true });
   }
   private touchButton() {
     const b = document.createElement('button');
@@ -506,8 +538,11 @@ export class Editor {
   private render() {
     if (!this.active) return;
     // asset names and the status (who changed what, server errors) come from the network: escaped
-    const name = this.placing ? `Nuovo: <b>${esc(this.placing.asset)}</b>` : this.carried ? `In mano: <b>${esc(this.carried.asset)}</b>`
-      : this.target ? `Vicino: <b>${esc(this.target.asset)}</b>` : 'Avvicinati a un oggetto';
+    const label = (n: string) => esc(labelOf(this.info.get(n) ?? { name: n }));
+    const f = this.placing && this.catalog.find(this.placing.asset);
+    const where = f ? ` <small>${esc(f.cat.name)} ${f.i + 1}/${f.cat.items.length}</small>` : '';
+    const name = this.placing ? `Nuovo: <b>${label(this.placing.asset)}</b>${where}` : this.carried ? `In mano: <b>${label(this.carried.asset)}</b>`
+      : this.target ? `Vicino: <b>${label(this.target.asset)}</b>` : 'Avvicinati a un oggetto';
     const n = this.edits.added.length, m = Object.keys(this.edits.moved).length, r = this.edits.removed.length;
     const net = this.sync ? (this.sync.connected ? `🟢 mappa condivisa · ${this.sync.online} online` : '🟠 riconnessione…') : '⚪ solo su questo dispositivo';
     const st = `<div class="net">${net}${this.status ? ' · ' + esc(this.status) : ''}</div>`;
@@ -515,19 +550,19 @@ export class Editor {
       this.ui.innerHTML = `${st}<div class="state">${name}</div>
         <button data-a="primary">${this.placing ? '＋ Metti' : this.carried ? '✋ Posa' : '✋ Prendi'}</button>
         <button data-a="remove">🗑</button><button data-a="rl">⟲</button><button data-a="rr">⟳</button>
-        <button data-a="add">${this.placing ? '✕ Fine' : '＋ Nuovo'}</button>${this.placing ? '<button data-a="prev">◀</button><button data-a="next">▶</button>' : ''}
+        <button data-a="add">${this.placing ? '✕ Fine' : '＋ Nuovo'}</button>${this.placing ? '<button data-a="cat">☰</button><button data-a="prev">◀</button><button data-a="next">▶</button>' : ''}
         <button data-a="undo">↶</button><button data-a="more">⋯</button>`;
       this.ui.querySelectorAll<HTMLButtonElement>('button').forEach((bt) => bt.addEventListener('touchend', (e) => {
         e.preventDefault();
         const a = bt.dataset.a;
         if (a === 'primary') this.primary(); else if (a === 'remove') this.remove(); else if (a === 'rl') this.rotate(1);
         else if (a === 'rr') this.rotate(-1); else if (a === 'add') this.add(); else if (a === 'prev') this.add(-1);
-        else if (a === 'next') this.add(1); else if (a === 'undo') this.undoLast();
+        else if (a === 'next') this.add(1); else if (a === 'cat') this.openCatalog(); else if (a === 'undo') this.undoLast();
         else if (a === 'more') { if (confirm('Esportare le modifiche in un file?')) this.exportJSON(); else if (!this.sync) this.reset(); }
       }));
     } else {
       this.ui.innerHTML = `${st}<div class="state">${name} · sulla mappa: ${n} aggiunti, ${m} spostati, ${r} eliminati</div>
-        <div class="keys">G o clic prendi / posa · X elimina · Q R ruota · N nuovo oggetto (rotella: tipo) · Ctrl+Z annulla · E esci
+        <div class="keys">G o clic prendi / posa · X elimina · Q R ruota · N catalogo oggetti per categoria (rotella: altro della stessa categoria) · C categorie mentre posizioni · Ctrl+Z annulla · E esci
         · <a href="#" data-a="export">esporta</a>${this.sync ? '' : ' · <a href="#" data-a="reset">azzera</a>'}</div>`;
       this.ui.querySelector('[data-a="export"]')!.addEventListener('click', (e) => { e.preventDefault(); this.exportJSON(); });
       this.ui.querySelector('[data-a="reset"]')?.addEventListener('click', (e) => { e.preventDefault(); this.reset(); });

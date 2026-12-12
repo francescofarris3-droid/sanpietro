@@ -497,10 +497,20 @@ async function main() {
   $('p-home').addEventListener('click', () => { askStartScreen(); location.reload(); });
   const pauseTitle = pause.querySelector('h1')!;
   document.addEventListener('pointerlockchange', () => {
-    pause.hidden = !entered || !!document.pointerLockElement || !menu.hidden;
+    pause.hidden = !entered || !!document.pointerLockElement || !menu.hidden || editor.catalog.isOpen;
     if (!pause.hidden) renderPause();
     if (document.pointerLockElement) pauseTitle.textContent = 'Pausa';
   });
+  // the editor's catalogue: the mouse is freed to pick an object, then taken back (if the browser refuses, the
+  // pause card asks for a click as usual)
+  editor.onCatalog = (open) => {
+    if (touch) return;
+    if (open) { if (document.pointerLockElement) document.exitPointerLock(); return; }
+    void Promise.resolve(canvas.requestPointerLock()).catch(() => {
+      pause.hidden = !entered || !!document.pointerLockElement || !menu.hidden;
+      if (!pause.hidden) renderPause();
+    });
+  };
   const esc = (t: string) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   menu.innerHTML = '<h2>Luoghi</h2><p class="nav-help">🧭 Tocca un punto sulla mappa, o 📍 accanto a un luogo, per impostare la destinazione del navigatore. Il nome teletrasporta, come sempre.</p><input id="q" placeholder="Cerca…" autocomplete="off">' +
     places.map((p, i) => `<div class="place-row"><button data-i="${i}">${esc(p.name)} <small>${esc(p.kind ?? '')}</small></button><button data-nav="${i}" class="place-nav" title="Imposta come destinazione" aria-label="Imposta ${esc(p.name)} come destinazione">📍</button></div>`).join('') +

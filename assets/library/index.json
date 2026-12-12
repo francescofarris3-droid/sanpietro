@@ -1,102 +1,1475 @@
 [
  {
-  "name": "lamp_three_lanterns",
-  "triangles": 4234,
+  "name": "sign_keep_right",
+  "triangles": 174,
   "size_m": [
-   1.38,
-   4.64,
-   0.68
-  ]
+   0.6,
+   2.55,
+   0.11
+  ],
+  "label": "Passaggio obbligatorio a destra (spartitraffico)",
+  "category": "Cartelli stradali"
  },
  {
-  "name": "cabin_ormeggiatori",
-  "triangles": 628,
+  "name": "cartello_pericolo_generico",
+  "triangles": 260,
   "size_m": [
-   6.81,
-   7.5,
-   3.36
-  ]
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Altri pericoli",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
  },
  {
-  "name": "bins_recycling",
-  "triangles": 416,
+  "name": "cartello_curva_destra",
+  "triangles": 260,
   "size_m": [
-   2.6,
-   1.03,
-   0.79
-  ]
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Curva pericolosa a destra",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
  },
  {
-  "name": "crane_molo",
-  "triangles": 7412,
+  "name": "cartello_curva_sinistra",
+  "triangles": 260,
   "size_m": [
-   3.0,
-   8.41,
-   7.82
-  ]
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Curva pericolosa a sinistra",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
  },
  {
-  "name": "kerb_block_yellow",
-  "triangles": 24,
+  "name": "cartello_doppia_curva",
+  "triangles": 260,
   "size_m": [
-   0.98,
-   0.22,
-   0.3
-  ]
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Doppia curva",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
  },
  {
-  "name": "lamp_double_bell_grey",
-  "triangles": 8448,
+  "name": "cartello_incrocio",
+  "triangles": 260,
   "size_m": [
-   2.25,
-   6.42,
-   0.75
-  ]
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Intersezione con precedenza a destra",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
  },
  {
-  "name": "bollard_chain_grey",
-  "triangles": 416,
+  "name": "cartello_strettoia",
+  "triangles": 260,
   "size_m": [
-   0.22,
-   0.8,
-   0.22
-  ]
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Strettoia simmetrica",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
  },
  {
-  "name": "banner_screen_napoleone",
-  "triangles": 228,
+  "name": "cartello_dosso",
+  "triangles": 260,
   "size_m": [
-   1.96,
-   1.15,
-   0.32
-  ]
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Dosso",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
  },
  {
-  "name": "parasol_square_dark",
-  "triangles": 916,
+  "name": "cartello_discesa",
+  "triangles": 260,
   "size_m": [
-   3.5,
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Discesa pericolosa",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_semaforo",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Semaforo",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_pericolo_pedoni",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Attraversamento pedonale",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_bambini",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Bambini",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_ciclisti",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Attraversamento ciclabile",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_doppio_senso",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Doppio senso di circolazione",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_pericolo_rotatoria",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Circolazione rotatoria",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_sdrucciolevole",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Strada sdrucciolevole",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_vento",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Forte vento laterale",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_animali",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Animali domestici vaganti",
+  "category": "Cartelli stradali",
+  "group": "Pericolo"
+ },
+ {
+  "name": "cartello_dare_precedenza",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Dare precedenza",
+  "category": "Cartelli stradali",
+  "group": "Precedenza"
+ },
+ {
+  "name": "cartello_stop",
+  "triangles": 184,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Fermarsi e dare precedenza (STOP)",
+  "category": "Cartelli stradali",
+  "group": "Precedenza"
+ },
+ {
+  "name": "cartello_diritto_precedenza",
+  "triangles": 264,
+  "size_m": [
+   0.59,
+   2.87,
+   0.08
+  ],
+  "label": "Diritto di precedenza",
+  "category": "Cartelli stradali",
+  "group": "Precedenza"
+ },
+ {
+  "name": "cartello_fine_precedenza",
+  "triangles": 264,
+  "size_m": [
+   0.59,
+   2.87,
+   0.08
+  ],
+  "label": "Fine del diritto di precedenza",
+  "category": "Cartelli stradali",
+  "group": "Precedenza"
+ },
+ {
+  "name": "cartello_incrocio_precedenza",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Intersezione con diritto di precedenza",
+  "category": "Cartelli stradali",
+  "group": "Precedenza"
+ },
+ {
+  "name": "cartello_dare_prec_alternato",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Dare precedenza nel senso unico alternato",
+  "category": "Cartelli stradali",
+  "group": "Precedenza"
+ },
+ {
+  "name": "cartello_prec_alternato",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Diritto di precedenza nel senso unico alternato",
+  "category": "Cartelli stradali",
+  "group": "Precedenza"
+ },
+ {
+  "name": "cartello_divieto_transito",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di transito",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_senso_vietato",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Senso vietato",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_divieto_sorpasso",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di sorpasso",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_limite_10",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Limite di velocità 10 km/h",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_limite_20",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Limite di velocità 20 km/h",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_limite_30",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Limite di velocità 30 km/h",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_limite_50",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Limite di velocità 50 km/h",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_limite_70",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Limite di velocità 70 km/h",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_limite_90",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Limite di velocità 90 km/h",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_fine_limite_30",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Fine limite di velocità 30",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_fine_limite_50",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Fine limite di velocità 50",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_divieto_sosta",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di sosta",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_sosta_rimozione",
+  "triangles": 564,
+  "size_m": [
+   0.6,
+   3.18,
+   0.08
+  ],
+  "label": "Divieto di sosta con rimozione forzata",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_sosta_residenti",
+  "triangles": 564,
+  "size_m": [
+   0.6,
+   3.18,
+   0.08
+  ],
+  "label": "Divieto di sosta eccetto residenti",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_divieto_fermata",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di fermata",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_divieto_pedoni",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Transito vietato ai pedoni",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_divieto_bici",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Transito vietato alle biciclette",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_divieto_autocarri",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Transito vietato agli autocarri",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_altezza_max",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Altezza massima 3,5 m",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_massa_max",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Massa massima 3,5 t",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_no_svolta_destra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di svolta a destra",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_no_svolta_sinistra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di svolta a sinistra",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_no_inversione",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di inversione a U",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_no_clacson",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di segnalazioni acustiche",
+  "category": "Cartelli stradali",
+  "group": "Divieto"
+ },
+ {
+  "name": "cartello_obbligo_diritto",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Direzione obbligatoria diritto",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_obbligo_destra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Direzione obbligatoria a destra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_obbligo_sinistra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Direzione obbligatoria a sinistra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_preavviso_destra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Preavviso di direzione obbligatoria a destra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_preavviso_sinistra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Preavviso di direzione obbligatoria a sinistra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_diritto_destra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Direzioni consentite diritto e destra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_diritto_sinistra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Direzioni consentite diritto e sinistra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_destra_sinistra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Direzioni consentite destra e sinistra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_passaggio_destra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Passaggio obbligatorio a destra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_passaggio_sinistra",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Passaggio obbligatorio a sinistra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_rotatoria",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Rotatoria",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_percorso_pedonale",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Percorso pedonale",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_pista_ciclabile",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Pista ciclabile",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_ciclopedonale",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Percorso pedonale e ciclabile",
+  "category": "Cartelli stradali",
+  "group": "Obbligo"
+ },
+ {
+  "name": "cartello_parcheggio",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Parcheggio",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_parcheggio_disabili",
+  "triangles": 400,
+  "size_m": [
+   0.6,
+   3.31,
+   0.08
+  ],
+  "label": "Parcheggio riservato ai disabili",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_attraversamento",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Attraversamento pedonale",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_senso_unico",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Senso unico frontale",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_senso_unico_dx",
+  "triangles": 252,
+  "size_m": [
+   0.9,
+   2.57,
+   0.08
+  ],
+  "label": "Senso unico parallelo (destra)",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_senso_unico_sx",
+  "triangles": 252,
+  "size_m": [
+   0.9,
+   2.57,
+   0.08
+  ],
+  "label": "Senso unico parallelo (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_senza_uscita",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Strada senza uscita",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_ospedale",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Ospedale",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_informazioni",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Informazioni",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_fermata_bus",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Fermata autobus",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_taxi",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Stazione taxi",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_area_pedonale",
+  "triangles": 264,
+  "size_m": [
+   0.6,
    3.07,
-   3.5
-  ]
+   0.08
+  ],
+  "label": "Area pedonale",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
  },
  {
-  "name": "chair_textilene_grey",
-  "triangles": 288,
+  "name": "cartello_ztl",
+  "triangles": 264,
   "size_m": [
-   0.47,
-   0.88,
-   0.54
-  ]
+   0.6,
+   3.07,
+   0.08
+  ],
+  "label": "Zona a traffico limitato",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
  },
  {
-  "name": "table_round_beige",
-  "triangles": 232,
+  "name": "cartello_zona_30",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   3.07,
+   0.08
+  ],
+  "label": "Zona 30",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_inizio_carloforte",
+  "triangles": 264,
+  "size_m": [
+   1.34,
+   2.69,
+   0.08
+  ],
+  "label": "Inizio centro abitato Carloforte",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_fine_carloforte",
+  "triangles": 264,
+  "size_m": [
+   1.34,
+   2.69,
+   0.08
+  ],
+  "label": "Fine centro abitato Carloforte",
+  "category": "Cartelli stradali",
+  "group": "Indicazione"
+ },
+ {
+  "name": "cartello_dir_centro_dx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Centro (destra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_centro_sx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Centro (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_porto_dx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Porto (destra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_porto_sx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Porto (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_traghetti_dx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Imbarco traghetti (destra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_traghetti_sx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Imbarco traghetti (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_municipio_dx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Municipio (destra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_municipio_sx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Municipio (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_capo_sandalo_dx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Faro di Capo Sandalo (destra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_capo_sandalo_sx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Faro di Capo Sandalo (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_la_caletta_dx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "La Caletta (destra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_la_caletta_sx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "La Caletta (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_le_colonne_dx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Le Colonne (destra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_le_colonne_sx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Le Colonne (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_cala_fico_dx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Cala Fico (destra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_cala_fico_sx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Cala Fico (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_lavori",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Lavori in corso (temporaneo)",
+  "category": "Cartelli stradali",
+  "group": "Cantiere e sicurezza"
+ },
+ {
+  "name": "cartello_specchio",
+  "triangles": 1026,
   "size_m": [
    0.7,
-   0.75,
-   0.7
-  ]
+   3.12,
+   0.21
+  ],
+  "label": "Specchio parabolico",
+  "category": "Cartelli stradali",
+  "group": "Cantiere e sicurezza"
+ },
+ {
+  "name": "cono_stradale",
+  "triangles": 492,
+  "size_m": [
+   0.34,
+   0.5,
+   0.34
+  ],
+  "label": "Cono stradale",
+  "category": "Cartelli stradali",
+  "group": "Cantiere e sicurezza"
+ },
+ {
+  "name": "transenna_lavori",
+  "triangles": 64,
+  "size_m": [
+   1.5,
+   1.0,
+   0.5
+  ],
+  "label": "Transenna bianca e rossa",
+  "category": "Cartelli stradali",
+  "group": "Cantiere e sicurezza"
+ },
+ {
+  "name": "cartello_delineatore",
+  "triangles": 252,
+  "size_m": [
+   0.6,
+   1.67,
+   0.08
+  ],
+  "label": "Delineatore di curva",
+  "category": "Cartelli stradali",
+  "group": "Cantiere e sicurezza"
+ },
+ {
+  "name": "sign_stop",
+  "triangles": 184,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Fermarsi e dare precedenza (STOP)",
+  "category": "Cartelli stradali",
+  "group": "Precedenza",
+  "hidden": true
+ },
+ {
+  "name": "sign_give_way",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Dare precedenza",
+  "category": "Cartelli stradali",
+  "group": "Precedenza",
+  "hidden": true
+ },
+ {
+  "name": "sign_no_entry",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Senso vietato",
+  "category": "Cartelli stradali",
+  "group": "Divieto",
+  "hidden": true
+ },
+ {
+  "name": "sign_no_transit",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di transito",
+  "category": "Cartelli stradali",
+  "group": "Divieto",
+  "hidden": true
+ },
+ {
+  "name": "sign_no_parking",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di sosta",
+  "category": "Cartelli stradali",
+  "group": "Divieto",
+  "hidden": true
+ },
+ {
+  "name": "sign_no_stopping",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di fermata",
+  "category": "Cartelli stradali",
+  "group": "Divieto",
+  "hidden": true
+ },
+ {
+  "name": "sign_speed_30",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Limite di velocità 30 km/h",
+  "category": "Cartelli stradali",
+  "group": "Divieto",
+  "hidden": true
+ },
+ {
+  "name": "sign_speed_50",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Limite di velocità 50 km/h",
+  "category": "Cartelli stradali",
+  "group": "Divieto",
+  "hidden": true
+ },
+ {
+  "name": "sign_keep_left",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Passaggio obbligatorio a sinistra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo",
+  "hidden": true
+ },
+ {
+  "name": "sign_ahead_only",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Direzione obbligatoria diritto",
+  "category": "Cartelli stradali",
+  "group": "Obbligo",
+  "hidden": true
+ },
+ {
+  "name": "sign_turn_left",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Direzione obbligatoria a sinistra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo",
+  "hidden": true
+ },
+ {
+  "name": "sign_turn_right",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Direzione obbligatoria a destra",
+  "category": "Cartelli stradali",
+  "group": "Obbligo",
+  "hidden": true
+ },
+ {
+  "name": "sign_no_left_turn",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di svolta a sinistra",
+  "category": "Cartelli stradali",
+  "group": "Divieto",
+  "hidden": true
+ },
+ {
+  "name": "sign_no_right_turn",
+  "triangles": 440,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Divieto di svolta a destra",
+  "category": "Cartelli stradali",
+  "group": "Divieto",
+  "hidden": true
+ },
+ {
+  "name": "sign_danger_bend",
+  "triangles": 260,
+  "size_m": [
+   0.85,
+   3.05,
+   0.08
+  ],
+  "label": "Curva pericolosa a destra",
+  "category": "Cartelli stradali",
+  "group": "Pericolo",
+  "hidden": true
+ },
+ {
+  "name": "sign_parking",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Parcheggio",
+  "category": "Cartelli stradali",
+  "group": "Indicazione",
+  "hidden": true
+ },
+ {
+  "name": "sign_pedestrian_crossing",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Attraversamento pedonale",
+  "category": "Cartelli stradali",
+  "group": "Indicazione",
+  "hidden": true
+ },
+ {
+  "name": "sign_one_way",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Senso unico frontale",
+  "category": "Cartelli stradali",
+  "group": "Indicazione",
+  "hidden": true
+ },
+ {
+  "name": "sign_dead_end",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Strada senza uscita",
+  "category": "Cartelli stradali",
+  "group": "Indicazione",
+  "hidden": true
+ },
+ {
+  "name": "sign_ztl",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   3.07,
+   0.08
+  ],
+  "label": "Zona a traffico limitato",
+  "category": "Cartelli stradali",
+  "group": "Indicazione",
+  "hidden": true
+ },
+ {
+  "name": "sign_bus_stop",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   2.87,
+   0.08
+  ],
+  "label": "Fermata autobus",
+  "category": "Cartelli stradali",
+  "group": "Indicazione",
+  "hidden": true
  },
  {
   "name": "planter_box_hedge",
@@ -105,16 +1478,9 @@
    1.0,
    1.15,
    0.4
-  ]
- },
- {
-  "name": "menu_board_black",
-  "triangles": 132,
-  "size_m": [
-   0.62,
-   1.2,
-   0.36
-  ]
+  ],
+  "label": "Fioriera con siepe",
+  "category": "Alberi e piante"
  },
  {
   "name": "planter_round_palm",
@@ -123,367 +1489,9 @@
    1.06,
    1.55,
    1.04
-  ]
- },
- {
-  "name": "bench_stone_block",
-  "triangles": 516,
-  "size_m": [
-   2.0,
-   0.49,
-   0.51
-  ]
- },
- {
-  "name": "sign_keep_right",
-  "triangles": 174,
-  "size_m": [
-   0.6,
-   2.55,
-   0.11
-  ]
- },
- {
-  "name": "sign_stop",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_give_way",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_no_entry",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_no_transit",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_no_parking",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_no_stopping",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_speed_30",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_speed_50",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_keep_left",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_ahead_only",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_turn_left",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_turn_right",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_no_left_turn",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_no_right_turn",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_danger_bend",
-  "triangles": 138,
-  "size_m": [
-   0.6,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_parking",
-  "triangles": 54,
-  "size_m": [
-   0.62,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_pedestrian_crossing",
-  "triangles": 54,
-  "size_m": [
-   0.62,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_one_way",
-  "triangles": 54,
-  "size_m": [
-   0.82,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_dead_end",
-  "triangles": 54,
-  "size_m": [
-   0.62,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_ztl",
-  "triangles": 54,
-  "size_m": [
-   0.62,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "sign_bus_stop",
-  "triangles": 54,
-  "size_m": [
-   0.62,
-   2.55,
-   0.07
-  ]
- },
- {
-  "name": "kerb_nose_striped",
-  "triangles": 144,
-  "size_m": [
-   3.45,
-   0.18,
-   1.73
-  ]
- },
- {
-  "name": "lamp_lungomare_double",
-  "triangles": 7984,
-  "size_m": [
-   2.65,
-   7.44,
-   0.75
-  ]
- },
- {
-  "name": "lamp_lungomare_swan",
-  "triangles": 4876,
-  "size_m": [
-   0.68,
-   5.45,
-   1.69
-  ]
- },
- {
-  "name": "lamp_piazza_four",
-  "triangles": 14560,
-  "size_m": [
-   2.65,
-   6.29,
-   2.19
-  ]
- },
- {
-  "name": "lamp_quay_lantern",
-  "triangles": 3036,
-  "size_m": [
-   1.3,
-   4.22,
-   0.4
-  ]
- },
- {
-  "name": "bin_cast_iron",
-  "triangles": 1768,
-  "size_m": [
-   0.72,
-   1.21,
-   0.72
-  ]
- },
- {
-  "name": "granite_cube",
-  "triangles": 24,
-  "size_m": [
-   0.42,
-   0.42,
-   0.42
-  ]
- },
- {
-  "name": "bollard_quay",
-  "triangles": 668,
-  "size_m": [
-   0.2,
-   0.97,
-   0.2
-  ]
- },
- {
-  "name": "bitta",
-  "triangles": 744,
-  "size_m": [
-   0.48,
-   0.42,
-   0.4
-  ]
- },
- {
-  "name": "barrier_yellow",
-  "triangles": 252,
-  "size_m": [
-   1.72,
-   1.03,
-   0.11
-  ]
- },
- {
-  "name": "barrier_arm",
-  "triangles": 244,
-  "size_m": [
-   7.01,
-   1.06,
-   0.45
-  ]
- },
- {
-  "name": "chair_resin_black",
-  "triangles": 200,
-  "size_m": [
-   0.52,
-   0.91,
-   0.51
-  ]
- },
- {
-  "name": "chair_resin_beige",
-  "triangles": 200,
-  "size_m": [
-   0.52,
-   0.91,
-   0.51
-  ]
- },
- {
-  "name": "table_mosaic",
-  "triangles": 840,
-  "size_m": [
-   0.7,
-   0.86,
-   0.7
-  ]
- },
- {
-  "name": "table_black",
-  "triangles": 264,
-  "size_m": [
-   0.6,
-   0.85,
-   0.6
-  ]
- },
- {
-  "name": "parasol_large",
-  "triangles": 370,
-  "size_m": [
-   3.4,
-   3.15,
-   3.4
-  ]
- },
- {
-  "name": "bench_black_metal",
-  "triangles": 96,
-  "size_m": [
-   1.5,
-   0.93,
-   0.49
-  ]
+  ],
+  "label": "Vaso tondo con palma",
+  "category": "Alberi e piante"
  },
  {
   "name": "pot_topiary",
@@ -492,7 +1500,9 @@
    1.06,
    1.99,
    1.12
-  ]
+  ],
+  "label": "Ficus a palla in vaso",
+  "category": "Alberi e piante"
  },
  {
   "name": "pot_ficus_variegated",
@@ -501,7 +1511,9 @@
    1.98,
    2.9,
    1.88
-  ]
+  ],
+  "label": "Ficus variegato in vaso",
+  "category": "Alberi e piante"
  },
  {
   "name": "planter_rect_ficus",
@@ -510,124 +1522,9 @@
    1.47,
    1.7,
    1.17
-  ]
- },
- {
-  "name": "sign_cipollina",
-  "triangles": 208,
-  "size_m": [
-   0.05,
-   0.97,
-   0.91
-  ]
- },
- {
-  "name": "canopy_cipollina",
-  "triangles": 2048,
-  "size_m": [
-   12.49,
-   3.17,
-   4.46
-  ]
- },
- {
-  "name": "gazebo",
-  "triangles": 14744,
-  "size_m": [
-   4.11,
-   4.45,
-   4.11
-  ]
- },
- {
-  "name": "cafe_table",
-  "triangles": 48,
-  "size_m": [
-   0.78,
-   0.74,
-   0.78
-  ]
- },
- {
-  "name": "cafe_chair",
-  "triangles": 96,
-  "size_m": [
-   0.52,
-   0.89,
-   0.49
-  ]
- },
- {
-  "name": "monument_carlo_emanuele",
-  "triangles": 4674,
-  "size_m": [
-   6.64,
-   7.61,
-   6.64
-  ]
- },
- {
-  "name": "lamp_wall_bracket",
-  "triangles": 2246,
-  "size_m": [
-   0.55,
-   0.61,
-   1.07
-  ]
- },
- {
-  "name": "lamp_wall_lantern",
-  "triangles": 1844,
-  "size_m": [
-   0.49,
-   1.37,
-   0.94
-  ]
- },
- {
-  "name": "lamp_hanging",
-  "triangles": 1174,
-  "size_m": [
-   0.57,
-   0.98,
-   0.57
-  ]
- },
- {
-  "name": "cafe_umbrella",
-  "triangles": 188,
-  "size_m": [
-   3.01,
-   3.0,
-   3.01
-  ]
- },
- {
-  "name": "cafe_chair_rattan",
-  "triangles": 192,
-  "size_m": [
-   0.58,
-   0.88,
-   0.55
-  ]
- },
- {
-  "name": "cafe_table_round",
-  "triangles": 284,
-  "size_m": [
-   0.7,
-   0.74,
-   0.7
-  ]
- },
- {
-  "name": "lattice_screen",
-  "triangles": 496,
-  "size_m": [
-   1.8,
-   1.43,
-   0.32
-  ]
+  ],
+  "label": "Fioriera con ficus",
+  "category": "Alberi e piante"
  },
  {
   "name": "planter_terracotta",
@@ -636,7 +1533,9 @@
    1.15,
    1.21,
    0.66
-  ]
+  ],
+  "label": "Vaso in terracotta",
+  "category": "Alberi e piante"
  },
  {
   "name": "planter_barrel_cactus",
@@ -645,7 +1544,9 @@
    0.63,
    1.12,
    0.61
-  ]
+  ],
+  "label": "Vaso con cactus",
+  "category": "Alberi e piante"
  },
  {
   "name": "planter_square_white",
@@ -654,25 +1555,9 @@
    0.43,
    1.03,
    0.43
-  ]
- },
- {
-  "name": "cafe_chair_wood",
-  "triangles": 180,
-  "size_m": [
-   0.46,
-   0.76,
-   0.45
-  ]
- },
- {
-  "name": "pergola_bunker",
-  "triangles": 2844,
-  "size_m": [
-   5.2,
-   2.89,
-   4.15
-  ]
+  ],
+  "label": "Fioriera quadrata bianca",
+  "category": "Alberi e piante"
  },
  {
   "name": "planter_pot_round",
@@ -681,16 +1566,9 @@
    0.89,
    1.5,
    0.86
-  ]
- },
- {
-  "name": "bollard_ornate",
-  "triangles": 336,
-  "size_m": [
-   0.24,
-   1.09,
-   0.24
-  ]
+  ],
+  "label": "Vaso tondo",
+  "category": "Alberi e piante"
  },
  {
   "name": "planter_palm",
@@ -699,7 +1577,218 @@
    3.24,
    0.52,
    3.24
-  ]
+  ],
+  "label": "Aiuola della palma",
+  "category": "Alberi e piante"
+ },
+ {
+  "name": "albero_palma",
+  "triangles": 1548,
+  "size_m": [
+   10.08,
+   8.57,
+   10.02
+  ],
+  "label": "Palma delle Canarie",
+  "category": "Alberi e piante"
+ },
+ {
+  "name": "albero_pino",
+  "triangles": 2094,
+  "size_m": [
+   11.13,
+   13.04,
+   11.45
+  ],
+  "label": "Pino domestico",
+  "category": "Alberi e piante"
+ },
+ {
+  "name": "albero_ficus",
+  "triangles": 1396,
+  "size_m": [
+   5.43,
+   6.16,
+   5.45
+  ],
+  "label": "Ficus da viale",
+  "category": "Alberi e piante"
+ },
+ {
+  "name": "albero_olivo",
+  "triangles": 1504,
+  "size_m": [
+   5.28,
+   5.16,
+   5.22
+  ],
+  "label": "Olivo",
+  "category": "Alberi e piante"
+ },
+ {
+  "name": "albero_oleandro",
+  "triangles": 1320,
+  "size_m": [
+   2.84,
+   2.86,
+   2.79
+  ],
+  "label": "Oleandro in fiore",
+  "category": "Alberi e piante"
+ },
+ {
+  "name": "cespuglio_pittosporo",
+  "triangles": 460,
+  "size_m": [
+   1.89,
+   1.66,
+   1.88
+  ],
+  "label": "Cespuglio di pittosporo",
+  "category": "Alberi e piante"
+ },
+ {
+  "name": "chair_textilene_grey",
+  "triangles": 288,
+  "size_m": [
+   0.47,
+   0.88,
+   0.54
+  ],
+  "label": "Sedia in textilene grigia",
+  "category": "Sedie"
+ },
+ {
+  "name": "chair_resin_black",
+  "triangles": 200,
+  "size_m": [
+   0.52,
+   0.91,
+   0.51
+  ],
+  "label": "Sedia in resina nera",
+  "category": "Sedie"
+ },
+ {
+  "name": "chair_resin_beige",
+  "triangles": 200,
+  "size_m": [
+   0.52,
+   0.91,
+   0.51
+  ],
+  "label": "Sedia in resina beige",
+  "category": "Sedie"
+ },
+ {
+  "name": "cafe_chair",
+  "triangles": 96,
+  "size_m": [
+   0.52,
+   0.89,
+   0.49
+  ],
+  "label": "Sedia da bar",
+  "category": "Sedie"
+ },
+ {
+  "name": "cafe_chair_rattan",
+  "triangles": 192,
+  "size_m": [
+   0.58,
+   0.88,
+   0.55
+  ],
+  "label": "Sedia in rattan",
+  "category": "Sedie"
+ },
+ {
+  "name": "cafe_chair_wood",
+  "triangles": 180,
+  "size_m": [
+   0.46,
+   0.76,
+   0.45
+  ],
+  "label": "Sedia in legno",
+  "category": "Sedie"
+ },
+ {
+  "name": "table_round_beige",
+  "triangles": 232,
+  "size_m": [
+   0.7,
+   0.75,
+   0.7
+  ],
+  "label": "Tavolino tondo beige",
+  "category": "Tavolini"
+ },
+ {
+  "name": "table_mosaic",
+  "triangles": 840,
+  "size_m": [
+   0.7,
+   0.86,
+   0.7
+  ],
+  "label": "Tavolino a mosaico",
+  "category": "Tavolini"
+ },
+ {
+  "name": "table_black",
+  "triangles": 264,
+  "size_m": [
+   0.6,
+   0.85,
+   0.6
+  ],
+  "label": "Tavolino nero",
+  "category": "Tavolini"
+ },
+ {
+  "name": "cafe_table",
+  "triangles": 48,
+  "size_m": [
+   0.78,
+   0.74,
+   0.78
+  ],
+  "label": "Tavolino da bar",
+  "category": "Tavolini"
+ },
+ {
+  "name": "cafe_table_round",
+  "triangles": 284,
+  "size_m": [
+   0.7,
+   0.74,
+   0.7
+  ],
+  "label": "Tavolino tondo",
+  "category": "Tavolini"
+ },
+ {
+  "name": "bench_stone_block",
+  "triangles": 516,
+  "size_m": [
+   2.0,
+   0.49,
+   0.51
+  ],
+  "label": "Panchina in granito e legno",
+  "category": "Panchine"
+ },
+ {
+  "name": "bench_black_metal",
+  "triangles": 96,
+  "size_m": [
+   1.5,
+   0.93,
+   0.49
+  ],
+  "label": "Panchina in metallo nero",
+  "category": "Panchine"
  },
  {
   "name": "bench_lungomare",
@@ -708,7 +1797,262 @@
    1.9,
    0.94,
    0.67
-  ]
+  ],
+  "label": "Panchina del lungomare",
+  "category": "Panchine"
+ },
+ {
+  "name": "lamp_three_lanterns",
+  "triangles": 4234,
+  "size_m": [
+   1.38,
+   4.64,
+   0.68
+  ],
+  "label": "Lampione a tre lanterne",
+  "category": "Illuminazione"
+ },
+ {
+  "name": "lamp_double_bell_grey",
+  "triangles": 8448,
+  "size_m": [
+   2.25,
+   6.42,
+   0.75
+  ],
+  "label": "Lampione doppio grigio",
+  "category": "Illuminazione"
+ },
+ {
+  "name": "lamp_lungomare_double",
+  "triangles": 7984,
+  "size_m": [
+   2.65,
+   7.44,
+   0.75
+  ],
+  "label": "Lampione doppio del lungomare",
+  "category": "Illuminazione"
+ },
+ {
+  "name": "lamp_lungomare_swan",
+  "triangles": 4876,
+  "size_m": [
+   0.68,
+   5.45,
+   1.69
+  ],
+  "label": "Lampione a collo di cigno",
+  "category": "Illuminazione"
+ },
+ {
+  "name": "lamp_piazza_four",
+  "triangles": 14560,
+  "size_m": [
+   2.65,
+   6.29,
+   2.19
+  ],
+  "label": "Lampione a quattro luci",
+  "category": "Illuminazione"
+ },
+ {
+  "name": "lamp_quay_lantern",
+  "triangles": 3036,
+  "size_m": [
+   1.3,
+   4.22,
+   0.4
+  ],
+  "label": "Lanterna della banchina",
+  "category": "Illuminazione"
+ },
+ {
+  "name": "lamp_wall_bracket",
+  "triangles": 2246,
+  "size_m": [
+   0.55,
+   0.61,
+   1.07
+  ],
+  "label": "Lanterna a muro",
+  "category": "Illuminazione"
+ },
+ {
+  "name": "lamp_wall_lantern",
+  "triangles": 1844,
+  "size_m": [
+   0.49,
+   1.37,
+   0.94
+  ],
+  "label": "Lanterna a muro classica",
+  "category": "Illuminazione"
+ },
+ {
+  "name": "lamp_hanging",
+  "triangles": 1174,
+  "size_m": [
+   0.57,
+   0.98,
+   0.57
+  ],
+  "label": "Lanterna sospesa",
+  "category": "Illuminazione"
+ },
+ {
+  "name": "parasol_square_dark",
+  "triangles": 916,
+  "size_m": [
+   3.5,
+   3.07,
+   3.5
+  ],
+  "label": "Ombrellone quadrato scuro",
+  "category": "Ombrelloni e coperture"
+ },
+ {
+  "name": "parasol_large",
+  "triangles": 370,
+  "size_m": [
+   3.4,
+   3.15,
+   3.4
+  ],
+  "label": "Ombrellone grande",
+  "category": "Ombrelloni e coperture"
+ },
+ {
+  "name": "canopy_cipollina",
+  "triangles": 2048,
+  "size_m": [
+   12.49,
+   3.17,
+   4.46
+  ],
+  "label": "Tenda del Bar Cipollina",
+  "category": "Ombrelloni e coperture"
+ },
+ {
+  "name": "gazebo",
+  "triangles": 14744,
+  "size_m": [
+   4.11,
+   4.45,
+   4.11
+  ],
+  "label": "Gazebo",
+  "category": "Ombrelloni e coperture"
+ },
+ {
+  "name": "cafe_umbrella",
+  "triangles": 188,
+  "size_m": [
+   3.01,
+   3.0,
+   3.01
+  ],
+  "label": "Ombrellone da bar",
+  "category": "Ombrelloni e coperture"
+ },
+ {
+  "name": "pergola_bunker",
+  "triangles": 2844,
+  "size_m": [
+   5.2,
+   2.89,
+   4.15
+  ],
+  "label": "Pergola",
+  "category": "Ombrelloni e coperture"
+ },
+ {
+  "name": "kerb_block_yellow",
+  "triangles": 24,
+  "size_m": [
+   0.98,
+   0.22,
+   0.3
+  ],
+  "label": "Cordolo giallo",
+  "category": "Barriere e dissuasori"
+ },
+ {
+  "name": "bollard_chain_grey",
+  "triangles": 416,
+  "size_m": [
+   0.22,
+   0.8,
+   0.22
+  ],
+  "label": "Paletto con catena",
+  "category": "Barriere e dissuasori"
+ },
+ {
+  "name": "kerb_nose_striped",
+  "triangles": 144,
+  "size_m": [
+   3.45,
+   0.18,
+   1.73
+  ],
+  "label": "Testata dello spartitraffico",
+  "category": "Barriere e dissuasori"
+ },
+ {
+  "name": "granite_cube",
+  "triangles": 24,
+  "size_m": [
+   0.42,
+   0.42,
+   0.42
+  ],
+  "label": "Cubo di granito",
+  "category": "Barriere e dissuasori"
+ },
+ {
+  "name": "barrier_yellow",
+  "triangles": 252,
+  "size_m": [
+   1.72,
+   1.03,
+   0.11
+  ],
+  "label": "Transenna gialla",
+  "category": "Barriere e dissuasori"
+ },
+ {
+  "name": "barrier_arm",
+  "triangles": 244,
+  "size_m": [
+   7.01,
+   1.06,
+   0.45
+  ],
+  "label": "Sbarra",
+  "category": "Barriere e dissuasori"
+ },
+ {
+  "name": "lattice_screen",
+  "triangles": 496,
+  "size_m": [
+   1.8,
+   1.43,
+   0.32
+  ],
+  "label": "Grigliato",
+  "category": "Barriere e dissuasori"
+ },
+ {
+  "name": "bollard_ornate",
+  "triangles": 336,
+  "size_m": [
+   0.24,
+   1.09,
+   0.24
+  ],
+  "label": "Dissuasore in ghisa",
+  "category": "Barriere e dissuasori"
  },
  {
   "name": "railing_segment",
@@ -717,7 +2061,119 @@
    2.48,
    1.15,
    0.15
-  ]
+  ],
+  "label": "Ringhiera del lungomare",
+  "category": "Barriere e dissuasori"
+ },
+ {
+  "name": "bins_recycling",
+  "triangles": 416,
+  "size_m": [
+   2.6,
+   1.03,
+   0.79
+  ],
+  "label": "Cassonetti della differenziata",
+  "category": "Arredo urbano"
+ },
+ {
+  "name": "banner_screen_napoleone",
+  "triangles": 228,
+  "size_m": [
+   1.96,
+   1.15,
+   0.32
+  ],
+  "label": "Paravento del Bar Napoleone",
+  "category": "Arredo urbano"
+ },
+ {
+  "name": "menu_board_black",
+  "triangles": 132,
+  "size_m": [
+   0.62,
+   1.2,
+   0.36
+  ],
+  "label": "Lavagna del menu",
+  "category": "Arredo urbano"
+ },
+ {
+  "name": "bin_cast_iron",
+  "triangles": 1768,
+  "size_m": [
+   0.72,
+   1.21,
+   0.72
+  ],
+  "label": "Cestino in ghisa",
+  "category": "Arredo urbano"
+ },
+ {
+  "name": "sign_cipollina",
+  "triangles": 208,
+  "size_m": [
+   0.05,
+   0.97,
+   0.91
+  ],
+  "label": "Insegna del Bar Cipollina",
+  "category": "Arredo urbano"
+ },
+ {
+  "name": "cabin_ormeggiatori",
+  "triangles": 628,
+  "size_m": [
+   6.81,
+   7.5,
+   3.36
+  ],
+  "label": "Cabina degli ormeggiatori",
+  "category": "Porto"
+ },
+ {
+  "name": "crane_molo",
+  "triangles": 7412,
+  "size_m": [
+   3.0,
+   8.41,
+   7.82
+  ],
+  "label": "Gru storica del molo",
+  "category": "Porto"
+ },
+ {
+  "name": "bollard_quay",
+  "triangles": 668,
+  "size_m": [
+   0.2,
+   0.97,
+   0.2
+  ],
+  "label": "Colonnina della banchina",
+  "category": "Porto"
+ },
+ {
+  "name": "bitta",
+  "triangles": 744,
+  "size_m": [
+   0.48,
+   0.42,
+   0.4
+  ],
+  "label": "Bitta",
+  "category": "Porto"
+ },
+ {
+  "name": "monument_carlo_emanuele",
+  "triangles": 4674,
+  "size_m": [
+   6.64,
+   7.61,
+   6.64
+  ],
+  "label": "Monumento a Carlo Emanuele III",
+  "category": "Monumenti"
  },
  {
   "name": "madonna_stella_maris",
@@ -726,6 +2182,8 @@
    2.86,
    8.63,
    2.86
-  ]
+  ],
+  "label": "Madonna Stella Maris",
+  "category": "Monumenti"
  }
 ]

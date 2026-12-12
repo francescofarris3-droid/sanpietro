@@ -60,7 +60,12 @@ def publish_library():
         n += 1
     if (src / "index.json").exists():
         shutil.copy(src / "index.json", dst / "index.json")
-    print(f"{n} library assets")
+    icons = list((src / "icons").glob("*.png"))      # thumbnails of the editor's catalogue
+    if icons:
+        (dst / "icons").mkdir(exist_ok=True)
+        for f in icons:
+            shutil.copy(f, dst / "icons" / f.name)
+    print(f"{n} library assets, {len(icons)} icons")
 
 
 def main():
