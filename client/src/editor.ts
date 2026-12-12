@@ -520,8 +520,9 @@ export class Editor {
       if (e.code === 'KeyX' || e.code === 'Delete' || e.code === 'Backspace') this.remove();
       else if (e.code === 'KeyQ') this.rotate(1);
       else if (e.code === 'KeyR') this.rotate(-1);
-      else if (e.code === 'KeyN') this.add();
-      else if (e.code === 'KeyC' && this.placing) this.openCatalog();
+      // preventDefault: the catalogue focuses its search box at once, which would otherwise receive the letter
+      else if (e.code === 'KeyN') { e.preventDefault(); this.add(); }
+      else if (e.code === 'KeyC' && this.placing) { e.preventDefault(); this.openCatalog(); }
       else if (e.code === 'KeyZ' && (e.ctrlKey || e.metaKey)) this.undoLast();
       else if (e.code === 'KeyG') this.primary();
       else if (e.code === 'Escape') { this.drop(); this.stopPlacing(); this.render(); }

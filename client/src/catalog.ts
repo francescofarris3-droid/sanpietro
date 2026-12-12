@@ -114,7 +114,11 @@ export class Catalog {
       b.className = i === this.tab && !this.search.value.trim() ? 'on' : '';
       b.textContent = `${c.icon} ${c.name} `;
       const n = document.createElement('small'); n.textContent = String(c.items.length); b.appendChild(n);
-      b.addEventListener('click', () => { this.tab = i; this.search.value = ''; this.draw(); });
+      b.addEventListener('click', () => {
+        this.tab = i; this.search.value = ''; this.draw();
+        // keep typing in the search box: keys pressed elsewhere would reach the game
+        if (!document.body.classList.contains('touch')) this.search.focus();
+      });
       return b;
     }));
     const q = this.search.value.trim();

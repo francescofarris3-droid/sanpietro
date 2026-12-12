@@ -28,7 +28,9 @@ page.on('pageerror', (e) => console.error('pageerror', e.message));
 await page.goto(`http://127.0.0.1:${port}/scripts/library_icons.html`);
 await page.waitForFunction(() => window.ready === true);
 for (const name of names) {
-  const url = await page.evaluate((u) => window.renderIcon(u), `/assets/library/${name}.glb`);
+  // the sign_* assets of the earlier library show their face along -z (pipeline/heroes/src/segni_stradali.py):
+  // seen from the other side, like the rest from the +z side
+  const url = await page.evaluate(([u, back]) => window.renderIcon(u, back), [`/assets/library/${name}.glb`, name.startsWith('sign_')]);
   writeFileSync(join(lib, 'icons', `${name}.png`), Buffer.from(url.split(',')[1], 'base64'));
   console.log(name);
 }

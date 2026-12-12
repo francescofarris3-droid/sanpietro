@@ -12,13 +12,13 @@ s.add(new THREE.HemisphereLight(0xeef3fa, 0x8a8070, 1.6));
 const sun = new THREE.DirectionalLight(0xfff2dd, 2.4); sun.position.set(-3, 6, 5); s.add(sun);
 const cam = new THREE.PerspectiveCamera(30, 1, 0.05, 500);
 const loader = new GLTFLoader();
-window.renderIcon = async (url) => {
+window.renderIcon = async (url, back = false) => {
   const gl = await loader.loadAsync(url);
   s.add(gl.scene);
   const box = new THREE.Box3().setFromObject(gl.scene), c = box.getCenter(new THREE.Vector3()), size = box.getSize(new THREE.Vector3());
   const rad = Math.max(size.x, size.y, size.z) * 0.62 + 0.05;
   const d = rad / Math.sin(THREE.MathUtils.degToRad(15));
-  cam.position.copy(c).add(new THREE.Vector3(0.55, 0.38, 1).normalize().multiplyScalar(d));
+  cam.position.copy(c).add(new THREE.Vector3(back ? -0.55 : 0.55, 0.38, back ? -1 : 1).normalize().multiplyScalar(d));
   cam.lookAt(c);
   r.render(s, cam);
   s.remove(gl.scene);
