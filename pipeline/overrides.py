@@ -419,6 +419,12 @@ def build_generated_models() -> None:
     audit = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(audit)
     audit.build_glbs()
+    # the road signs at the three ways into the town (assets/src/segnaletica.py), likewise from code
+    signs_src = MODELS.parent / "src" / "segnaletica.py"
+    spec = importlib.util.spec_from_file_location("segnaletica", signs_src)
+    segnaletica = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(segnaletica)
+    segnaletica.build_glbs()
     # the Cine Teatro Cavallera, likewise from code (assets/src/cavallera.py writes model.glb and model.json)
     cavallera_src = MODELS.parent / "src" / "cavallera.py"
     spec = importlib.util.spec_from_file_location("cavallera", cavallera_src)

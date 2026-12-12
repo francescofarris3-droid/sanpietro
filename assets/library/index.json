@@ -1139,6 +1139,30 @@
   "group": "Direzioni"
  },
  {
+  "name": "cartello_dir_la_punta_dx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Tonnara La Punta (destra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
+  "name": "cartello_dir_la_punta_sx",
+  "triangles": 256,
+  "size_m": [
+   1.25,
+   2.52,
+   0.08
+  ],
+  "label": "Tonnara La Punta (sinistra)",
+  "category": "Cartelli stradali",
+  "group": "Direzioni"
+ },
+ {
   "name": "cartello_lavori",
   "triangles": 260,
   "size_m": [

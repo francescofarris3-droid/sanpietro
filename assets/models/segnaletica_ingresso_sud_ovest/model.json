@@ -1,0 +1,66 @@
+{
+ "name": "Road signs at the south-west ways into Carloforte (SP 102 to La Caletta, SP 104 to Capo Sandalo): town limits, directions",
+ "x": 2637.3,
+ "z": 1182.6,
+ "y": 2.57,
+ "yaw": 0.0,
+ "collide": [
+  {
+   "box": [
+    59.1,
+    47.58,
+    59.22,
+    47.7
+   ],
+   "top": 3.1
+  },
+  {
+   "box": [
+    67.7,
+    47.58,
+    67.82,
+    47.7
+   ],
+   "top": 3.46
+  },
+  {
+   "box": [
+    -67.75,
+    24.49,
+    -67.63,
+    24.61
+   ],
+   "top": 2.86
+  },
+  {
+   "box": [
+    -61.71,
+    32.5,
+    -61.59,
+    32.62
+   ],
+   "top": 2.79
+  },
+  {
+   "box": [
+    34.44,
+    -47.66,
+    34.56,
+    -47.54
+   ],
+   "top": 3.0
+  }
+ ],
+ "sources": [
+  {
+   "photo": "dbgt:dbgt_10k_22_v05_01_elemento_stradale",
+   "note": "Regione Sardegna DBGT 10k 2022, road elements: the provincial roads 101-104 and the points where their class changes from strada urbana di scorrimento to strada extraurbana secondaria (the town limit)"
+  },
+  {
+   "photo": "ortho:Regione Sardegna 2022",
+   "note": "road edges, verges and forks at the three places (through the published ground masks)"
+  }
+ ],
+ "license": "CC BY-SA 4.0",
+ "author": "Francesco"
+}

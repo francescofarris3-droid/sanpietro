@@ -1,0 +1,57 @@
+{
+ "name": "Road signs at the north way into Carloforte (SP 101 to La Punta): town limit, directions",
+ "x": 3144.3,
+ "z": -2461.6,
+ "y": 26.32,
+ "yaw": 0.0,
+ "collide": [
+  {
+   "box": [
+    -1.8,
+    -16.31,
+    -1.68,
+    -16.19
+   ],
+   "top": 6.7
+  },
+  {
+   "box": [
+    1.48,
+    -7.92,
+    1.6,
+    -7.8
+   ],
+   "top": 5.69
+  },
+  {
+   "box": [
+    -14.82,
+    4.36,
+    -14.7,
+    4.48
+   ],
+   "top": 6.67
+  },
+  {
+   "box": [
+    14.77,
+    16.15,
+    14.89,
+    16.27
+   ],
+   "top": 2.42
+  }
+ ],
+ "sources": [
+  {
+   "photo": "dbgt:dbgt_10k_22_v05_01_elemento_stradale",
+   "note": "Regione Sardegna DBGT 10k 2022, road elements: the provincial roads 101-104 and the points where their class changes from strada urbana di scorrimento to strada extraurbana secondaria (the town limit)"
+  },
+  {
+   "photo": "ortho:Regione Sardegna 2022",
+   "note": "road edges, verges and forks at the three places (through the published ground masks)"
+  }
+ ],
+ "license": "CC BY-SA 4.0",
+ "author": "Francesco"
+}

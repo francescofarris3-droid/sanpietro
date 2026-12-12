@@ -19,3 +19,5 @@ assets/models/pizzeria_partenope/model.glb
 assets/models/le_colonne/model.glb
 assets/models/via_caprera_51a/
 assets/models/via_caprera_51a_interno/
+# the road signs at the ways into the town, from assets/src/segnaletica.py
+assets/models/segnaletica_ingresso_*/model.glb

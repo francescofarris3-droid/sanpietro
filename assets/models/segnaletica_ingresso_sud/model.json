@@ -1,0 +1,57 @@
+{
+ "name": "Road signs at the south way into Carloforte (SP 103 to Le Colonne): town limit, directions",
+ "x": 3658.8,
+ "z": 29.7,
+ "y": 0.8,
+ "yaw": 0.0,
+ "collide": [
+  {
+   "box": [
+    10.6,
+    20.86,
+    10.72,
+    20.98
+   ],
+   "top": 2.91
+  },
+  {
+   "box": [
+    18.38,
+    18.53,
+    18.5,
+    18.65
+   ],
+   "top": 2.93
+  },
+  {
+   "box": [
+    23.69,
+    35.73,
+    23.81,
+    35.85
+   ],
+   "top": 3.06
+  },
+  {
+   "box": [
+    -23.86,
+    -35.75,
+    -23.74,
+    -35.63
+   ],
+   "top": 2.42
+  }
+ ],
+ "sources": [
+  {
+   "photo": "dbgt:dbgt_10k_22_v05_01_elemento_stradale",
+   "note": "Regione Sardegna DBGT 10k 2022, road elements: the provincial roads 101-104 and the points where their class changes from strada urbana di scorrimento to strada extraurbana secondaria (the town limit)"
+  },
+  {
+   "photo": "ortho:Regione Sardegna 2022",
+   "note": "road edges, verges and forks at the three places (through the published ground masks)"
+  }
+ ],
+ "license": "CC BY-SA 4.0",
+ "author": "Francesco"
+}

@@ -38,6 +38,17 @@ YELLOW, BROWN, GREY, ORANGE, GREEN = (246, 184, 12), (118, 68, 36), (132, 132, 1
 
 
 # ----------------------------------------------------------------------------- faces
+def font(px: int):
+    """the bold sans of the signs; DejaVu where Liberation is missing, PIL's own font as a last resort (a machine
+    that publishes the world without either must still build the models that use these signs)"""
+    for path in (FONT, "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+        try:
+            return ImageFont.truetype(path, px)
+        except OSError:
+            pass
+    return ImageFont.load_default(size=px)
+
+
 class Face:
     """A sign face: coordinates in units of its height (y down), x from 0 to `aspect`."""
 
@@ -88,7 +99,7 @@ class Face:
 
     def text(self, s, cx, cy, size, col, squeeze=0.82, max_w=None):
         """text centred on (cx, cy), `size` units high caps, narrowed like the signs' alphabet"""
-        f = ImageFont.truetype(FONT, max(4, round(size * self.H * 1.38)))
+        f = font(max(4, round(size * self.H * 1.38)))
         x0, y0, x1, y1 = f.getbbox(s)
         m = Image.new("L", (x1 - x0 + 4, y1 - y0 + 4), 0)
         ImageDraw.Draw(m).text((2 - x0, 2 - y0), s, font=f, fill=255)
@@ -749,7 +760,8 @@ SIGNS: dict[str, tuple[str, str, list]] = {
        for slug, text, bg, fg in (("centro", "Centro", WHITE, BLACK), ("porto", "Porto", WHITE, BLACK),
                                   ("traghetti", "Imbarco traghetti", WHITE, BLACK), ("municipio", "Municipio", WHITE, BLACK),
                                   ("capo_sandalo", "Faro di Capo Sandalo", BROWN, WHITE), ("la_caletta", "La Caletta", BROWN, WHITE),
-                                  ("le_colonne", "Le Colonne", BROWN, WHITE), ("cala_fico", "Cala Fico", BROWN, WHITE))
+                                  ("le_colonne", "Le Colonne", BROWN, WHITE), ("cala_fico", "Cala Fico", BROWN, WHITE),
+                                  ("la_punta", "Tonnara La Punta", BROWN, WHITE))
        for side in ("dx", "sx")},
     # cantiere
     "cartello_lavori": ("Lavori in corso (temporaneo)", "Cantiere e sicurezza", one(UP, d_lavori)),
@@ -802,7 +814,8 @@ def post(top: float, seg: int):
     return p, cap
 
 
-def save(name: str, parts: list[tuple[PBRMaterial, list[trimesh.Trimesh]]]) -> dict:
+def save(name: str, parts: list[tuple[PBRMaterial, list[trimesh.Trimesh]]], path: Path | None = None) -> dict:
+    """one geometry per material (textured parts carry their uv in metadata) into OUT/<name>.glb, or into path"""
     scene = trimesh.Scene()
     tris = 0
     for k, (mat, meshes) in enumerate(parts):
@@ -819,8 +832,9 @@ def save(name: str, parts: list[tuple[PBRMaterial, list[trimesh.Trimesh]]]) -> d
         geom = f"{name}_{mat.name}_{k}"
         scene.add_geometry(m, node_name=geom, geom_name=geom)
         tris += len(m.faces)
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"{name}.glb").write_bytes(scene.export(file_type="glb"))
+    path = path or OUT / f"{name}.glb"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(scene.export(file_type="glb"))
     lo, hi = scene.bounds
     return {"name": name, "triangles": tris, "size_m": [round(float(v), 2) for v in (hi - lo)]}
 
@@ -838,31 +852,41 @@ def icon(faces: list[tuple[Face, Polygon]], px=96) -> Image.Image:
     return out.resize((px, px), Image.LANCZOS) if w != px else out
 
 
-def build_sign(name: str, plates: list) -> dict:
+def faces_of(plates: list) -> list[tuple[Face, Polygon]]:
+    """the drawn face and the outline of every plate"""
     faces = []
     for shape, aspect, h, draw in plates:
         o = outline(shape, aspect)
         f = Face(o, aspect, 160 if aspect >= 2.5 else 256)
         draw(f)
         faces.append((f, o))
+    return faces
+
+
+def sign_parts(name: str, plates: list, faces: list, lo: bool = False) -> list:
+    """the plates stacked on one post, lower edge at BOTTOM, faces along +z: [(material, meshes)]"""
     total = sum(h for _, _, h, _ in plates) + GAP * (len(plates) - 1)
+    y = BOTTOM + total
+    parts = []
+    backs, clamps = [], []
+    for k, ((shape, aspect, h, _), (f, o)) in enumerate(zip(plates, faces)):
+        oo = o.simplify(0.02) if lo else o
+        front, back = plate(oo, aspect, h, y, 0.045)
+        tex = f.image(64 if lo else (128 if aspect >= 2.5 else 256))
+        parts.append((PBRMaterial(name=f"{name}_{k}", baseColorTexture=tex, metallicFactor=0.0, roughnessFactor=0.55), [front]))
+        backs += back
+        for yy in (y - h * 0.22, y - h * 0.78) if h > 0.35 else (y - h / 2,):
+            clamps.append(trimesh.creation.box((0.09, 0.05, 0.03), trimesh.transformations.translation_matrix((0, yy, 0.025))))
+        y -= h + GAP
+    pole, cap = post(BOTTOM + total + 0.04, 6 if lo else 16)
+    return parts + [(MAT["back"], backs + clamps), (MAT["pole"], [pole]), (MAT["cap"], [cap])]
+
+
+def build_sign(name: str, plates: list) -> dict:
+    faces = faces_of(plates)
     entry = None
     for lo in (False, True):
-        y = BOTTOM + total
-        parts = []
-        backs, clamps = [], []
-        for k, ((shape, aspect, h, _), (f, o)) in enumerate(zip(plates, faces)):
-            oo = o.simplify(0.02) if lo else o
-            front, back = plate(oo, aspect, h, y, 0.045)
-            tex = f.image(64 if lo else (128 if aspect >= 2.5 else 256))
-            parts.append((PBRMaterial(name=f"{name}_{k}", baseColorTexture=tex, metallicFactor=0.0, roughnessFactor=0.55), [front]))
-            backs += back
-            for yy in (y - h * 0.22, y - h * 0.78) if h > 0.35 else (y - h / 2,):
-                clamps.append(trimesh.creation.box((0.09, 0.05, 0.03), trimesh.transformations.translation_matrix((0, yy, 0.025))))
-            y -= h + GAP
-        pole, cap = post(BOTTOM + total + 0.04, 6 if lo else 16)
-        parts += [(MAT["back"], backs + clamps), (MAT["pole"], [pole]), (MAT["cap"], [cap])]
-        e = save(name + ("_lo" if lo else ""), parts)
+        e = save(name + ("_lo" if lo else ""), sign_parts(name, plates, faces, lo))
         entry = entry or e
     ICONS.mkdir(parents=True, exist_ok=True)
     icon(faces).save(ICONS / f"{name}.png", optimize=True)
